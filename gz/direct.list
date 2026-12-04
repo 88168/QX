@@ -145,6 +145,8 @@ host, outlivecloud-cdn.ysp.cctv.cn, direct
 
 # > 其他分流修正
 
+HOST-SUFFIX,93cdn.com,DIRECT
+HOST-SUFFIX,kanxv1.com,DIRECT
 HOST-SUFFIX,xbv2608.com,DIRECT
 HOST-SUFFIX,putian.750319.xyz,DIRECT
 HOST-SUFFIX,dfjj91.com,DIRECT
