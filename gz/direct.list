@@ -1,7 +1,7 @@
 ﻿################################################################
 # 分流作用：修正某些被分流到外面的国内网站
 
-# 更新时间：2026.09.02
+# 更新时间：2026.12.04
 # 策略选择：直连 direct
 
 # > "reject"        策略返回 HTTP 状态码 404,不附带任何额外内容
@@ -144,6 +144,10 @@ host-wildcard, *.ysp.cctv.cn, direct
 host, outlivecloud-cdn.ysp.cctv.cn, direct
 
 # > 其他分流修正
+
+HOST-SUFFIX,xbv2608.com,DIRECT
+HOST-SUFFIX,putian.750319.xyz,DIRECT
+HOST-SUFFIX,dfjj91.com,DIRECT
 host-wildcard, cdn.qd.je, direct
 host-wildcard, cdn6.cc.cd, direct
 host-keyword, ikuuu, direct
