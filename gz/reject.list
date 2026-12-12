@@ -1,7 +1,7 @@
 ################################################################
 # 分流作用：去广告，修正某些自用分流
 
-# 更新时间：2026.09.02
+# 更新时间：2026.12.12
 # 策略选择：拒绝 reject
 
 # > "reject"        策略返回 HTTP 状态码 404,不附带任何额外内容
@@ -11,8 +11,16 @@
 # > "reject-array"  策略返回 HTTP 状态码 200,同时附带一个空的 JSON 数组
 #############################################
 
+# > 香色闺阁视频
 
-# 农行代理检测
+host, chaseherbalpasty.com, reject
+host-suffix, chaseherbalpasty.com, reject
+host, www.googletagmanager.com, reject
+host-suffix, googletagmanager.com, reject
+host, www.google-analytics.com, reject
+host-suffix, google-analytics.com, reject
+
+# > 农行代理检测
 
 host,msmp.abchina.com.cn,reject
 DOMAIN-SUFFIX,ads.google.com, reject
@@ -23,7 +31,7 @@ DOMAIN-SUFFIX,baidustatic.com, reject
 DOMAIN-SUFFIX,bdstatic.com, reject
 DOMAIN-SUFFIX,union.baidu.com, reject
 
-# talkatone
+# > talkatone
 host,ads.inmobi.com,reject
 host,tappx.com,reject
 host,criteo.com,reject
