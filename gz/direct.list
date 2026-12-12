@@ -1,15 +1,117 @@
 ﻿################################################################
 # 分流作用：修正某些被分流到外面的国内网站
 
-# 更新时间：2026.12.04
+# 更新时间：2026.12.12
 # 策略选择：直连 direct
-
-# > "reject"        策略返回 HTTP 状态码 404,不附带任何额外内容
-# > "reject-200"    策略返回 HTTP 状态码 200,不附带任何额外内容
-# > "reject-img"    策略返回 HTTP 状态码 200,同时附带 1px gif
-# > "reject-dict"   策略返回 HTTP 状态码 200,同时附带一个空的 JSON 对象
-# > "reject-array"  策略返回 HTTP 状态码 200,同时附带一个空的 JSON 数组
 #############################################
+
+
+# 香色闺阁视频
+host-suffix, player.yzzyssvip-36.com, direct
+HOST-SUFFIX,750319.xyz,direct
+HOST-SUFFIX,hongniuzyimage.com,direct
+HOST-SUFFIX,bfvvs.com,direct
+host-suffix, ymuuy.com, direct
+HOST-SUFFIX,ffzyapi.com,direct
+HOST-SUFFIX,ffzy5.tv,direct
+HOST-KEYWORD,ffzy,direct
+HOST-KEYWORD,feifei,direct
+HOST-KEYWORD,fengbao,direct
+HOST-KEYWORD,baofeng,direct
+HOST-KEYWORD,rrcdnbf,direct
+HOST-KEYWORD,ddbbffcdn,direct
+HOST-KEYWORD,bvvvv,direct
+HOST-KEYWORD,bfeng,direct
+HOST-KEYWORD,bfp2,direct
+HOST-SUFFIX,lzcaiji.com,direct
+HOST-KEYWORD,lz-cdn,direct
+HOST-KEYWORD,lzcdn,direct
+HOST-KEYWORD,cdnlz,direct
+HOST-KEYWORD,lzp2,direct
+HOST-KEYWORD,lzv,direct
+HOST-KEYWORD,lfthirtytwo,direct
+HOST-SUFFIX,yzzyimg.online,direct
+HOST-KEYWORD,play-cdn,direct
+HOST-KEYWORD,yzzy,direct
+HOST-SUFFIX,sunnafh.com,direct
+HOST-SUFFIX,3688baihuo.com,direct
+HOST-SUFFIX,xiquduoduo.com,direct
+HOST-SUFFIX,gcwduoduo.com,direct
+HOST-SUFFIX,zxzj.run,direct
+HOST-SUFFIX,zxzj.vip,direct
+HOST-SUFFIX,zxzjhd.com,direct
+HOST-KEYWORD,zxzj,direct
+HOST-SUFFIX,olelive.com,direct
+HOST-SUFFIX,80s.tv,direct
+HOST-SUFFIX,80s.tw,direct
+HOST-SUFFIX,rinhome.com,direct
+HOST-SUFFIX,xmflv.com,direct
+HOST-SUFFIX,77flv.cc,direct
+HOST-SUFFIX,playm3u8.cn,direct
+HOST-SUFFIX,jx.cn,direct
+HOST-SUFFIX,xymp4.cc,direct
+HOST-SUFFIX,yemu.xyz,direct
+HOST-SUFFIX,yparse.com,direct
+HOST-SUFFIX,mgtv.com,direct
+HOST-SUFFIX,hitv.com,direct
+HOST-SUFFIX,iqiyi.com,direct
+HOST-SUFFIX,iqiyipic.com,direct
+HOST-SUFFIX,youku.com,direct
+HOST-SUFFIX,ykimg.com,direct
+HOST-SUFFIX,qq.com,direct
+HOST-SUFFIX,gtimg.cn,direct
+HOST-SUFFIX,sogou.com,direct
+HOST-SUFFIX,cctv.com,direct
+HOST-SUFFIX,cntv.cn,direct
+HOST-SUFFIX,cctvpic.com,direct
+HOST-SUFFIX,douban.com,direct
+HOST-SUFFIX,doubanio.com,direct
+HOST-SUFFIX,360kan.com,direct
+HOST-SUFFIX,qhimg.com,direct
+HOST-SUFFIX,letvimg.com,direct
+HOST-SUFFIX,m1905.cn,direct
+HOST-SUFFIX,pplive.cn,direct
+HOST-SUFFIX,bilibili.com,direct
+HOST-SUFFIX,sohu.com,direct
+HOST-SUFFIX,pptv.com,direct
+host-suffix, t33.cdn2020.com, direct
+host-suffix, m.baidu.com, direct
+host-suffix, img0.baidu.com, direct
+host-suffix, www.qidian.com, direct
+host-suffix, www.qdmm.com, direct
+host-suffix, www.zongheng.com, direct
+host-suffix, m.zongheng.com, direct
+host-suffix, read.zongheng.com, direct
+host-suffix, search.zongheng.com, direct
+host-suffix, static.zongheng.com, direct
+host-suffix, bookapi.zongheng.com, direct
+host-suffix, api-bc.wtzw.com, direct
+host-suffix, api-ks.wtzw.com, direct
+host-suffix, www.cctv.com, direct
+host-suffix, putian.750319.xyz, direct
+host-suffix, gslbmgsplive.miguvideo.com, direct
+host-suffix, hlsliveali-cdn.ysp.cctv.cn, direct
+host-suffix, hlslive-tx-cdn.ysp.cctv.cn, direct
+host-suffix, live1.ptbtv.com, direct
+host-suffix, live1-fuyun.fjtv.net, direct
+host-suffix, live2-fuyun.fjtv.net, direct
+host-suffix, ilive.fengshows.cn, direct
+host-suffix, alimov2.a.kwimgs.com, direct
+host-suffix, txmov2.a.kwimgs.com, direct
+host-suffix, hlsal-ldvt.qing.mgtv.com, direct
+host-suffix, ali-xwl.cztv.com, direct
+host-suffix, tv.vtibet.cn, direct
+host-suffix, qnhi-hls.gzstv.com, direct
+host-suffix, chen168.750319.xyz, direct
+host-suffix, hn.750319.xyz, direct
+host-suffix, cdn.jsdelivr.net, direct
+host-suffix, pic.jshdwz.cn, direct
+host-suffix, yd-lphu-hls.tjyyjk.cn, direct
+host-suffix, tp2.jshdwz.cn, direct
+host-suffix, 2608.xbv2608.com, direct
+host-suffix, ki.dadi260522.top, direct
+
+
 
 # > 苹果推送服务
 host-keyword, push.apple.com, direct
