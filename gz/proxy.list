@@ -4,6 +4,51 @@
 # 更新时间：2026.09.02
 # 策略选择：代理 proty
 
+#> 香色闺阁视频
+host-suffix, cdn.jsdelivr.net, proxy
+host, www.shuyz.com, proxy
+host-suffix, hongniuzy2.com, proxy
+host-suffix, bfzyapi.com, proxy
+host-suffix, yzzy-api.com, proxy
+host-suffix, yzzyapi.com, proxy
+host-suffix, img1.souavzy.org, proxy
+host-suffix, pic1.thzpic.com, proxy
+ip-cidr, 23.225.11.173/32, proxy
+host-wildcard, *.meta.ai, proxy
+host-suffix, huangguoai.pages.dev, proxy
+host-suffix, cj.lzcaiji.com, proxy
+host-suffix, wm.your0tube.com, proxy
+host-suffix, www.lzizy.com, proxy
+host-suffix, www.zxzj.one, proxy
+host-suffix, nju.zxzddtzt.cc, proxy
+host-suffix, hsck7.cctv23.cc, proxy
+host-suffix, kanxv1.com, proxy
+host-suffix, m.po18vip.cloud, proxy
+host-suffix, www.23uswx.la, proxy
+host-suffix, www.sjhspm.com, proxy
+host-suffix, www.xh52.com, proxy
+host-suffix, m.po18n.com, proxy
+host-suffix, m.po18wx.com, proxy
+host-suffix, m.liandanmei.com, proxy
+host-suffix, m.rousewu.cc, proxy
+host-suffix, m.xyuzhaiwu.club, proxy
+host-suffix, www.yydsxs.com, proxy
+host-suffix, www.yaoluku.com, proxy
+host-suffix, www.langrenxiaoshuo.com, proxy
+host-suffix, www.qdsf.net, proxy
+host-suffix, www.fxshu.org, proxy
+host-suffix, www.dfjj91.com, proxy
+host-suffix, huashijie.tv, proxy
+host-suffix, hatch.metaaivm.com, proxy
+host-suffix, ott.fj.chinamobile.com, proxy
+ip-cidr, 173.208.212.130/32, proxy
+ip-cidr, 38.75.136.137/32, proxy
+ip-cidr, 74.91.26.218/32, proxy
+ip-cidr, 39.135.55.105/32, proxy
+host-suffix, www.hongniuzy2.com, proxy
+host-suffix, api.yzzy-api.com, proxy
+host-suffix, api.yzzyapi.com, proxy
+
 # > talkatone
 host, tktn.be, proxy
 
