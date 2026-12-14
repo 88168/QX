@@ -1,4 +1,4 @@
-﻿################################################################
+################################################################
 # 分流作用：修正某些网站需要代理才能打开
 
 # 更新时间：2026.12.12
@@ -6,6 +6,7 @@
 
 #> 香色闺阁视频
 host-suffix, cdn.jsdelivr.net, proxy
+host-suffix, ffzy5.tv, proxy
 host, www.shuyz.com, proxy
 host-suffix, hongniuzy2.com, proxy
 host-suffix, bfzyapi.com, proxy

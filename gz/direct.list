@@ -1,4 +1,4 @@
-﻿################################################################
+################################################################
 # 分流作用：修正某些被分流到外面的国内网站
 
 # 更新时间：2026.12.12
@@ -13,8 +13,6 @@ HOST-SUFFIX,hongniuzyimage.com,direct
 HOST-SUFFIX,bfvvs.com,direct
 host-suffix, ymuuy.com, direct
 HOST-SUFFIX,ffzyapi.com,direct
-HOST-SUFFIX,ffzy5.tv,direct
-HOST-KEYWORD,ffzy,direct
 HOST-KEYWORD,feifei,direct
 HOST-KEYWORD,fengbao,direct
 HOST-KEYWORD,baofeng,direct
@@ -89,6 +87,7 @@ host-suffix, api-bc.wtzw.com, direct
 host-suffix, api-ks.wtzw.com, direct
 host-suffix, www.cctv.com, direct
 host-suffix, putian.750319.xyz, direct
+host-suffix, miguvideo.com, direct
 host-suffix, gslbmgsplive.miguvideo.com, direct
 host-suffix, hlsliveali-cdn.ysp.cctv.cn, direct
 host-suffix, hlslive-tx-cdn.ysp.cctv.cn, direct
