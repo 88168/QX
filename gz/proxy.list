@@ -1,17 +1,18 @@
 ################################################################
 # 分流作用：修正某些网站需要代理才能打开
 
-# 更新时间：2026.12.12
+# 更新时间：2026.12.15
 # 策略选择：代理 proty
 
 #> 香色闺阁视频
-host-suffix, cdn.jsdelivr.net, proxy
-host-suffix, ffzy5.tv, proxy
+
 host, www.shuyz.com, proxy
 host-suffix, hongniuzy2.com, proxy
 host-suffix, bfzyapi.com, proxy
 host-suffix, yzzy-api.com, proxy
 host-suffix, yzzyapi.com, proxy
+host-suffix, cdn.jsdelivr.net, proxy
+host-suffix, ffzy5.tv, proxy
 host-suffix, img1.souavzy.org, proxy
 host-suffix, pic1.thzpic.com, proxy
 ip-cidr, 23.225.11.173/32, proxy
