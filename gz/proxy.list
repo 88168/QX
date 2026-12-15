@@ -350,5 +350,5 @@ host,audio.yazhouseba.co,proxy
 host,is.gd,proxy
 host,gh.sxbai.com,proxy
 
-HOST-SUFFIX,lziapi.com,proxy
-HOST-SUFFIX,lzcaiji.com,proxy
+host-suffix,lziapi.com,proxy
+host-suffix,lzcaiji.com,proxy
