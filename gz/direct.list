@@ -1,7 +1,7 @@
 ################################################################
 # 分流作用：修正某些被分流到外面的国内网站
 
-# 更新时间：2026.12.15
+# 更新时间：2026.12.20
 # 策略选择：直连 direct
 #############################################
 
@@ -268,6 +268,7 @@ host, outlivecloud-cdn.ysp.cctv.cn, direct
 
 # > 其他分流修正
 
+HOST-SUFFIX,xteko.com,DIRECT
 HOST-SUFFIX,93cdn.com,DIRECT
 HOST-SUFFIX,kanxv1.com,DIRECT
 HOST-SUFFIX,xbv2608.com,DIRECT
