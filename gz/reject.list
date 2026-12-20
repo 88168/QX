@@ -1,7 +1,7 @@
 ################################################################
 # 分流作用：去广告，修正某些自用分流
 
-# 更新时间：2026.12.12
+# 更新时间：2026.12.20
 # 策略选择：拒绝 reject
 
 # > "reject"        策略返回 HTTP 状态码 404,不附带任何额外内容
@@ -13,6 +13,7 @@
 
 # > 香色闺阁视频
 
+host-suffix, lshi70.cc, reject
 host, chaseherbalpasty.com, reject
 host-suffix, chaseherbalpasty.com, reject
 host, www.googletagmanager.com, reject
