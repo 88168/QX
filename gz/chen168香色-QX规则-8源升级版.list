@@ -1,0 +1,22 @@
+# 香色8源配套QX规则 2026-12-25 (女巫/2k/mt-r18/得间/浪人/蔷薇/成人/灵猫)
+# 直连优先: 国内站/API直连防卡
+host-suffix, nw8.cc, direct
+host-suffix, idejian.com, direct
+host-suffix, biduwenxue.com, direct
+host-suffix, aliyuncs.com, direct
+host-suffix, 750319.xyz, direct
+# 代理: 海外/防护站
+host-suffix, fpxsx.com, proxy
+host-suffix, madou.club, proxy
+host-suffix, langrenxiaoshuo.com, proxy
+host-suffix, houhuayuan.vip, proxy
+host-suffix, crxs.me, proxy
+# 去广告拒绝: 页面实测广告/统计域名
+host-suffix, magsrv.com, reject
+host-suffix, pemsrv.com, reject
+host-suffix, jads.co, reject
+host-suffix, decoratedmulesanta.com, reject
+host-suffix, googletagmanager.com, reject
+host-suffix, google-analytics.com, reject
+host, push.zhanzhang.baidu.com, reject
+host-suffix, bytegoofy.com, reject
