@@ -42,7 +42,6 @@ host-suffix, www.fxshu.org, proxy
 host-suffix, www.dfjj91.com, proxy
 host-suffix, huashijie.tv, proxy
 host-suffix, hatch.metaaivm.com, proxy
-host-suffix, ott.fj.chinamobile.com, proxy
 ip-cidr, 173.208.212.130/32, proxy
 ip-cidr, 38.75.136.137/32, proxy
 ip-cidr, 74.91.26.218/32, proxy
