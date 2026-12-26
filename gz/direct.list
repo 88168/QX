@@ -343,3 +343,15 @@ host-suffix,750319.xyz,direct
 
 host-suffix,xteko.com,direct
 host,dig.bdurl.net,direct
+
+# 中国移动 10086/cmcc
+host-suffix,10086.cn,direct
+host-suffix,chinamobile.com,direct
+host-suffix,chinamobileltd.com,direct
+host-suffix,online-cmcc.cn,direct
+host-suffix,online-cmcc.net,direct
+host-suffix,cmcc-cs.cn,direct
+host-suffix,cmccb2b.com,direct
+host-suffix,cmcc,direct
+host-suffix,139.com,direct
+host-suffix,migu.cn,direct
