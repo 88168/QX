@@ -1,0 +1,8 @@
+# 香色3源配套QX规则 2026-12-26 (得间/蔷薇后花园/mt-r18)
+# 直连: 得间国内API直连防卡
+host-suffix, idejian.com, direct
+# 代理: 蔷薇/mt海外站, dash.madou.club清单分片同走proxy勿单独直连
+host-suffix, houhuayuan.vip, proxy
+host-suffix, madou.club, proxy
+# 蔷薇若真机回退webView过CF时再加下一行(默认注释)
+# host-suffix, challenges.cloudflare.com, proxy
