@@ -3125,6 +3125,24 @@ https:\/\/www.youtube.com\/api\/timedtext\?.+&lang=(?!zh)((?!&tlang=zh\-Hans).)*
 # IPA应用辅助安装 (NobyDa) chen168镜像，脚本走qx代理
 ^https:\/\/nobyda.app/(install|download) url script-analyze-echo-response https://qx.750319.xyz/NobyDa/Script/master/IPA-Installer/IPA-Installer.js
 
+# ===== [微信重定向/公众号去广告] 来源: https://yfamilys.com/rewrite/wechatad.conf (HotKids/Choler&NobyDa) =====
+^https?:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad url script-response-body https://qx.750319.xyz/NobyDa/Script/master/QuantumultX/File/Wechat.js
+
+# ===== [Sub-store] 来源: Peng-YM/Sub-Store config/QX.snippet =====
+^https?:\/\/sub\.store\/((download)|api\/(preview|sync|(utils\/node-info))) url script-analyze-echo-response https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-1.min.js
+^https?:\/\/sub\.store url script-analyze-echo-response https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-0.min.js
+
+# ===== [BoxJs] 来源: chavyleung/scripts box/rewrite/boxjs.rewrite.quanx.conf =====
+^https?:\/\/(.+\.)?boxjs\.(com|net) url script-analyze-echo-response https://qx.750319.xyz/chavyleung/scripts/master/box/chavy.boxjs.js
+
+# ===== [海角(haijiao.js)] 来源: 89996462/Quantumult-X ghs/hjsq.conf =====
+^https?:\/\/api2\.[^\/]+\/api\/ url script-response-body https://qx.750319.xyz/89996462/Quantumult-X/main/ghs/hjsq-noad.js
+^https:\/\/[^\/]*\..*\.cn\/\w+\/[a-z0-9]{32}\/[a-z0-9]{32}\.m3u8(\?.*)? url script-request-header https://qx.750319.xyz/89996462/Quantumult-X/main/ghs/hdsq.js
+# 海角广告图CDN拒绝(原filter-local转rewrite reject)
+^https?:\/\/ap\.dc-report\.cc\/ url reject
+^https?:\/\/api-dc-prod-002\.cyou\/ url reject
+^https?:\/\/api-dc2-prod-02\.cyou\/ url reject
+
 # ===== [随机时刻签到任务] 来源: snippet/random-gate-tasks.snippet =====
 # [已注释] 定时任务行不能放在远程重写里，放conf的[task_local]；此处仅留档注明来源
 #name = 随机时刻签到任务(52pojie/酷狗VIP/移动)
@@ -3140,4 +3158,4 @@ https:\/\/www.youtube.com\/api\/timedtext\?.+&lang=(?!zh)((?!&tlang=zh\-Hans).)*
 
 [mitm]
 # ===== [MITM] hostname合并去重（来源: 上面各snippet） =====
-hostname = *.ys7.com, *.ezvizlife.com, osg-open.sgcc.com.cn, auth.alipan.com, auth.aliyundrive.com, *.wxs.qq.com, *.7yhgyt.com, ne.gdsz.sinopec.com, *.kuwo.cn, *.amap.com, api.wsgw-rewrite.com, www.youtube.com, api.caiyunapp.com, midc.cdn-static.abchina.com.cn, *.jin10.com, wxa.wxs.qq.com, wximg.wxs.qq.com, *.pangolin.com, *.pangle.com, mi.gdt.qq.com, *.ssjt99.com, res.app.coc.10086.cn, wm.your0tube.com, g.cn, www.g.cn, google.cn, www.google.cn, nobyda.app, wx.10086.cn, client.app.coc.10086.cn, h.app.coc.10086.cn, *.pangolin-sdk-toutiao.com, *.byteadverts.com, *.pangle.io, *.adssdk.com, *.tobidad.com, *.tobidad.cn, cocoaview.cc, *.cocoaview.cc, yqvfcdnx.cc, *.yqvfcdnx.cc, xqd6eax7z.cc, *.xqd6eax7z.cc, qzvf929zt.cc, *.qzvf929zt.cc, hj4dt7g3.cc, *.hj4dt7g3.cc, euf856ycnq.cc, *.euf856ycnq.cc, fcfmwa53zt.cc, *.fcfmwa53zt.cc, nq9p24s9.cc, *.nq9p24s9.cc, d3fb8wntg6.cc, *.d3fb8wntg6.cc, j5sfdmm4.cc, *.j5sfdmm4.cc, c4d5heq9z4.cc, *.c4d5heq9z4.cc, oizllcyh.cc, *.oizllcyh.cc, wutgpzuv.cc, *.wutgpzuv.cc, kkdrep8cb2.cc, *.kkdrep8cb2.cc, pmihlvee.cc, *.pmihlvee.cc, hooqkujp.cc, *.hooqkujp.cc, iwgsqufx.cc, *.iwgsqufx.cc, eyeonneb.cc, *.eyeonneb.cc, hdmgdj.com, *.hdmgdj.com, sxqirtho.top, *.sxqirtho.top, qicuknlj.top, *.qicuknlj.top, ferncider.cc, *.ferncider.cc, hvthtcpa.top, *.hvthtcpa.top, onyxripple.cc, *.onyxripple.cc, vivifable.top, *.vivifable.top, kucvcxrv.cc, *.kucvcxrv.cc, larkgarden.top, *.larkgarden.top, niniharbor.top, *.niniharbor.top, larksummit.icu, *.larksummit.icu, lzlukvca.cc, *.lzlukvca.cc
+hostname = *.ys7.com, *.ezvizlife.com, osg-open.sgcc.com.cn, auth.alipan.com, auth.aliyundrive.com, *.wxs.qq.com, *.7yhgyt.com, ne.gdsz.sinopec.com, *.kuwo.cn, *.amap.com, api.wsgw-rewrite.com, www.youtube.com, api.caiyunapp.com, midc.cdn-static.abchina.com.cn, *.jin10.com, wxa.wxs.qq.com, wximg.wxs.qq.com, *.pangolin.com, *.pangle.com, mi.gdt.qq.com, *.ssjt99.com, res.app.coc.10086.cn, wm.your0tube.com, g.cn, www.g.cn, google.cn, www.google.cn, nobyda.app, wx.10086.cn, client.app.coc.10086.cn, h.app.coc.10086.cn, *.pangolin-sdk-toutiao.com, *.byteadverts.com, *.pangle.io, *.adssdk.com, *.tobidad.com, *.tobidad.cn, cocoaview.cc, *.cocoaview.cc, yqvfcdnx.cc, *.yqvfcdnx.cc, xqd6eax7z.cc, *.xqd6eax7z.cc, qzvf929zt.cc, *.qzvf929zt.cc, hj4dt7g3.cc, *.hj4dt7g3.cc, euf856ycnq.cc, *.euf856ycnq.cc, fcfmwa53zt.cc, *.fcfmwa53zt.cc, nq9p24s9.cc, *.nq9p24s9.cc, d3fb8wntg6.cc, *.d3fb8wntg6.cc, j5sfdmm4.cc, *.j5sfdmm4.cc, c4d5heq9z4.cc, *.c4d5heq9z4.cc, oizllcyh.cc, *.oizllcyh.cc, wutgpzuv.cc, *.wutgpzuv.cc, kkdrep8cb2.cc, *.kkdrep8cb2.cc, pmihlvee.cc, *.pmihlvee.cc, hooqkujp.cc, *.hooqkujp.cc, iwgsqufx.cc, *.iwgsqufx.cc, eyeonneb.cc, *.eyeonneb.cc, hdmgdj.com, *.hdmgdj.com, sxqirtho.top, *.sxqirtho.top, qicuknlj.top, *.qicuknlj.top, ferncider.cc, *.ferncider.cc, hvthtcpa.top, *.hvthtcpa.top, onyxripple.cc, *.onyxripple.cc, vivifable.top, *.vivifable.top, kucvcxrv.cc, *.kucvcxrv.cc, larkgarden.top, *.larkgarden.top, niniharbor.top, *.niniharbor.top, larksummit.icu, *.larksummit.icu, lzlukvca.cc, *.lzlukvca.cc, mp.weixin.qq.com, sub.store, boxjs.com, boxjs.net, *.boxjs.com, *.boxjs.net, p4.aozngkwm.com, *.aozngkwm.com, api2.anpbbxdyo.com, *.anpbbxdyo.com, new.iajckz.cn, *.iajckz.cn, *.aavhnube.cc
