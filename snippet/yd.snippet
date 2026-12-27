@@ -15,7 +15,7 @@
 ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin url script-response-body yd.js
 
 [task_local]
-5 8 * * * yd.js, tag=中国移动签到, enabled=true
+*/10 8-10 * * * yd.js, tag=中国移动签到, enabled=true
 
 [mitm]
 hostname = wx.10086.cn, client.app.coc.10086.cn

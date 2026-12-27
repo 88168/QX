@@ -1,14 +1,13 @@
 /*
- * 中国移动签到 - 随机延迟版 (chen168, 2026-12-27)
- * 定时任务模式: 先随机延迟 0~120 分钟再执行原脚本, 每天只跑一次(防等待期间重复触发)
- * 重写抓取模式($request 存在): 不延迟, 直接执行原脚本
+ * 中国移动签到 - 随机时刻版 (chen168, 2026-12-27)
+ * 任务每10分钟触发: 当天首次随机定0~120分钟内执行时刻, 到点执行一次, 不长等待
+ * 重写抓取模式($request/$response存在): 不设门, 直接执行原脚本
  * 原版保留为 yd-original.js
- * 用法: 任务时间设在截止前2小时, 例想10:00前签完就设8:00
- * 注意: QX 长时间等待可能被系统杀掉, 若没执行改用"每10分钟触发+随机时刻门"版
+ * 用法: [task_local] 每10分钟 8-10点 yd.js, tag=中国移动签到, enabled=true  (8点起两小时内随机, 改小时段改窗口)
  */
 (function () {
   var NAME = "中国移动签到";
-  var KEY = "chen168_delay_yd_date";
+  
   function main() {
     /*
      * 中国移动签到 Zen本地版（本地引用，断供应链）
@@ -841,26 +840,29 @@
     }
 
   }
-  if (typeof $request !== "undefined") { main(); return; }
-  var now = new Date();
-  var today = now.getFullYear() + "-" + (now.getMonth() + 1) + "-" + now.getDate();
-  try {
-    if (typeof $prefs !== "undefined" && $prefs.valueForKey(KEY) === today) {
-      console.log(NAME + " 今日已执行/已排队, 跳过");
-      if (typeof $done !== "undefined") $done();
-      return;
-    }
-    if (typeof $prefs !== "undefined") $prefs.setValueForKey(today, KEY);
-  } catch (e) {}
-  var delayMin = Math.floor(Math.random() * 121);
-  var msg = NAME + " 随机延迟 " + delayMin + " 分钟后执行";
-  console.log(msg);
-  if (typeof $notify !== "undefined") $notify(NAME, "随机延迟", delayMin + " 分钟后执行");
-  var remain = delayMin * 60 * 1000;
-  (function wait() {
-    if (remain <= 0) { main(); return; }
-    var step = Math.min(remain, 60000);
-    remain -= step;
-    setTimeout(wait, step);
-  })();
+  // ===== 随机时刻门 (chen168, 2026-12-27) =====
+  // 任务每10分钟触发一次: 当天首次触发随机定一个0~120分钟内的执行时刻并通知,
+  // 未到时刻静默跳过, 到点(或过点补跑)执行一次, 当天其余触发跳过. 不长等待, 不怕被后台杀.
+  if (typeof $request !== "undefined" || typeof $response !== "undefined") { main(); return; }
+  var KEY = "chen168_gate_yd";
+  function pad(n){return (n<10?"0":"")+n;}
+  function todayStr(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
+  function hhmm(ts){var d=new Date(ts);return pad(d.getHours())+":"+pad(d.getMinutes());}
+  function load(){try{if(typeof $prefs!=="undefined"){var s=$prefs.valueForKey(KEY);if(s)return JSON.parse(s);}}catch(e){}return null;}
+  function save(o){try{if(typeof $prefs!=="undefined")$prefs.setValueForKey(JSON.stringify(o),KEY);}catch(e){}}
+  function finish(){if(typeof $done!=="undefined")$done();}
+  var now = new Date(), today = todayStr(now), st = load();
+  if (!st || st.date !== today) {
+    var delayMin = Math.floor(Math.random()*121);
+    st = {date: today, target: now.getTime()+delayMin*60000, done: false};
+    save(st);
+    console.log(NAME+" 今日随机执行时刻 "+hhmm(st.target)+" (+"+delayMin+"分钟)");
+    if (typeof $notify!=="undefined") $notify(NAME,"随机时刻","今日 "+hhmm(st.target)+" 执行");
+    if (delayMin>0){ finish(); return; }
+  }
+  if (st.done){ console.log(NAME+" 今日已执行, 跳过"); finish(); return; }
+  if (now.getTime() < st.target){ console.log(NAME+" 未到随机时刻 "+hhmm(st.target)+", 跳过"); finish(); return; }
+  st.done = true; save(st);
+  console.log(NAME+" 到达随机时刻 "+hhmm(st.target)+", 执行");
+  main();
 })();
