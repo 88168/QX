@@ -2334,3 +2334,9 @@ host-suffix, bytegoofy.com, reject
 # 2026-12-27 新增
 host-suffix, scripts.clarity.ms, reject
 host-suffix, s4.histats.com, reject
+# 番茄小说去广告
+host-suffix, pangolin-sdk-toutiao.com, reject
+host-suffix, byteadverts.com, reject
+host-suffix, adssdk.com, reject
+host-suffix, tobidad.com, reject
+host-suffix, tobidad.cn, reject

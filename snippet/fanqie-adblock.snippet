@@ -1,0 +1,6 @@
+# 番茄小说去广告（QX网络版，源自fanqiehehe.dylib的3个广告Hook等价拦截）
+# dylib原Hook: BUSplashAdView setSlot(开屏) / BDReaderViewController tryGetInsertedVC(阅读插页) / SSAdReaderCommonEntranceView(阅读广告入口)
+# QX不能Hook界面，只能拦广告SDK请求；已缓存广告需清App缓存/重装后生效。VIP/金币不在此内。
+^https?:\/\/[^\/]*(pangolin-sdk-toutiao\.com|byteadverts\.com|pangle\.io|adssdk\.com|tobidad\.com|tobidad\.cn)\/ url reject
+^https?:\/\/[^\/]*(snssdk\.com|toutiaoapi\.com|zijieapi\.com)\/[^?]*\/(splash|insert_ad|reader_ad|ad_entrance)[^\/]*(\/|\?|$) url reject
+hostname = *.pangolin-sdk-toutiao.com, *.byteadverts.com, *.pangle.io, *.adssdk.com, *.tobidad.com, *.tobidad.cn
