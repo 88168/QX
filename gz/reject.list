@@ -2330,3 +2330,7 @@ host-suffix, jads.co, reject
 host-suffix, decoratedmulesanta.com, reject
 host, push.zhanzhang.baidu.com, reject
 host-suffix, bytegoofy.com, reject
+
+# 2026-12-27 新增
+host-suffix, scripts.clarity.ms, reject
+host-suffix, s4.histats.com, reject
