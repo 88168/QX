@@ -2,12 +2,11 @@
 # 分流作用：修正某些网站需要代理才能打开
 
 # 更新时间：2026.12.15
-# 策略选择：代理 proty
+# 策略选择：代理 proxy
 
 #> 香色闺阁视频
 
 host, www.shuyz.com, proxy
-host-suffix, hongniuzy2.com, proxy
 host-suffix, bfzyapi.com, proxy
 host-suffix, yzzy-api.com, proxy
 host-suffix, yzzyapi.com, proxy
@@ -46,7 +45,6 @@ ip-cidr, 173.208.212.130/32, proxy
 ip-cidr, 38.75.136.137/32, proxy
 ip-cidr, 74.91.26.218/32, proxy
 ip-cidr, 39.135.55.105/32, proxy
-host-suffix, www.hongniuzy2.com, proxy
 host-suffix, api.yzzy-api.com, proxy
 host-suffix, api.yzzyapi.com, proxy
 
@@ -54,7 +52,7 @@ host-suffix, api.yzzyapi.com, proxy
 host, tktn.be, proxy
 
 # > 牛牛视频 
-host,nnsp.xyz,proty
+host,nnsp.xyz,proxy
 host,netflav.com,proxy
 
 # > 泥视频 +  
@@ -65,25 +63,25 @@ host, v2.xiaoshuo.la, proxy
 host, tm.family4k.com, proxy
 host, porntube.cool, proxy
  host,xingba222.com,proxy
- host-wildcard,*.mudvod.tv,proty
- host-wildcard,*.nivod.tv,proty  
- host,biggggg.com,proty
- host,newpppp.com,proty  
- host-wildcard,*.xvideos-cdn.com,proty  
- host,www.xvideos.com,proty  
- host,www.mgav1.cc,proty  
- host,www.porn5f.com,proty  
- host-suffix,xnxx-cdn.com,proty
- host,www.xnxx.com,proty 
- host-wildcard,*.ksapi.me,proty  
- host,www.btbdys.com,proty  
- host,h5.zhihuav.com,proty 
- host-wildcard,*.mtime.info,proty  
- host,gitlab.com,proty  
- host,testflight.apple.com,proty 
+ host-wildcard,*.mudvod.tv,proxy
+ host-wildcard,*.nivod.tv,proxy  
+ host,biggggg.com,proxy
+ host,newpppp.com,proxy  
+ host-wildcard,*.xvideos-cdn.com,proxy  
+ host,www.xvideos.com,proxy  
+ host,www.mgav1.cc,proxy  
+ host,www.porn5f.com,proxy  
+ host-suffix,xnxx-cdn.com,proxy
+ host,www.xnxx.com,proxy 
+ host-wildcard,*.ksapi.me,proxy  
+ host,www.btbdys.com,proxy  
+ host,h5.zhihuav.com,proxy 
+ host-wildcard,*.mtime.info,proxy  
+ host,gitlab.com,proxy  
+ host,testflight.apple.com,proxy 
  
  # > fileball  
- host,aliyun.example.com,proty
+ host,aliyun.example.com,proxy
 
 # > Google Voice
 HOST,voice.telephony.goog,proxy
@@ -159,13 +157,7 @@ USER-AGENT, TikTok, proxy
 
 # > TikTok
 USER-AGENT,TikTok*,proxy
-HOST-SUFFIX,muscdn.com,proxy
-HOST-SUFFIX,musical.ly,proxy
-HOST-SUFFIX,tiktokv.com,proxy
-HOST-SUFFIX,tiktokcdn.com,proxy
 HOST-KEYWORD,-tiktokcdn-com,proxy
-HOST-SUFFIX,tiktok.com,proxy
-HOST-SUFFIX,tik-tokapi.com,proxy
 HOST-SUFFIX,api.tiktokv.com,proxy
 # > Others
 HOST-SUFFIX,jable.tvm,proxy
@@ -203,14 +195,8 @@ host-suffix, ytimg.com, proxy
 host, youtubei.googleapis.com, proxy
 host, yt3.ggpht.com, proxy
 USER-AGENT,*youtube*,proxy
-USER-AGENT,YouTube*,proxy
 HOST-KEYWORD,youtube,proxy
-HOST,yt3.ggpht.com,proxy
-HOST-SUFFIX,googlevideo.com,proxy
 HOST-SUFFIX,gvt2.com,proxy
-HOST-SUFFIX,youtu.be,proxy
-HOST,youtubei.googleapis.com,proxy
-HOST-SUFFIX,ytimg.com,proxy
 
 #> YouTubeMusic
 HOST,music.youtube.com,proxy
@@ -262,7 +248,6 @@ HOST-KEYWORD,dropbox,proxy
 HOST-KEYWORD,facebook,proxy
 HOST-KEYWORD,github,proxy
 HOST-KEYWORD,instagram,proxy
-HOST-KEYWORD,twitter,proxy
 HOST-KEYWORD,whatsapp,proxy
 HOST-KEYWORD,google,proxy
 HOST-SUFFIX,chromeexperiments.com,proxy
@@ -319,7 +304,6 @@ host, yckceo.com, proxy
 HOST,sub-store.vercel.app,proxy
 HOST-SUFFIX,is.gd,proxy
 host, amemv.com, proxy
-host,xingba222.com,proxy
 HOST-SUFFIX,tradingview.com,proxy
 HOST-SUFFIX,workers.dev, proxy
 HOST-SUFFIX,pages.dev, proxy
@@ -337,9 +321,9 @@ host,kuxingtianxia.us.kg, proxy
 host, dash.infinityfree.com, proxy
 host,sliverkiss.free.hr, proxy
 host,ikuuu.pw, proxy
-host,haijiao.com,proty
-host,hutool.ml,proty
-host,bit.ly,proty
+host,haijiao.com,proxy
+host,hutool.ml,proxy
+host,bit.ly,proxy
 host,surge.ga,proxy
 host-wildcard,sspanel.link*,proxy
 host,yfamily.vercel.app, proxy
@@ -351,3 +335,10 @@ host,gh.sxbai.com,proxy
 
 host-suffix,lziapi.com,proxy
 host-suffix,lzcaiji.com,proxy
+
+# 香色源QX规则合并 2026-12-27 (3源修复v3+8源升级版拆分并入)
+host-suffix, houhuayuan.vip, proxy
+host-suffix, madou.club, proxy
+host-suffix, fpxsx.com, proxy
+host-suffix, langrenxiaoshuo.com, proxy
+host-suffix, crxs.me, proxy

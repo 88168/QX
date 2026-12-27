@@ -344,7 +344,6 @@ host-suffix, c.uaa.iqiyi.com, reject
 host-suffix, cloudpush.iqiyi.com, reject
 host-suffix, cm.passport.iqiyi.com, reject
 host-suffix, count.game.pps.tv, reject
-host-suffix, cupid.iqiyi.com, reject
 host-suffix, emoticon.sns.iqiyi.com, reject
 host-suffix, gamecenter.iqiyi.com, reject
 host-suffix, mbdlog.iqiyi.com, reject
@@ -372,14 +371,9 @@ IP-CIDR, 124.192.153.42/32, reject
 
 
 # > 百度地图
-host, afd.baidu.com, reject
-host, afdconf.baidu.com, reject
-host, httpdns.baidubce.com, reject
-host, lc.map.baidu.com, reject
 
 # > 百度贴吧
 # 屏蔽域名dns查询
-IP-CIDR, 180.76.76.200/32, reject
 
 
 # > 百词斩
@@ -530,11 +524,6 @@ host-suffix, ad.pchome.com.tw, reject
 host-suffix, adcl.pchome.com.tw, reject
 
 # > 饿了么
-host-suffix, app-monitor.ele.me, reject
-host-suffix, client-api.ele.me, reject
-host-suffix, grand.ele.me, reject
-host-suffix, mobile-pubt.ele.me, reject
-host-suffix, newton-api.ele.me, reject
 
 # > Facebook
 host-suffix, facebookma.cn, reject
@@ -603,14 +592,12 @@ host, adv-ads.variflight.com, reject
 host, app-ad.variflight.com, reject
 
 # > Google
-host-suffix, google-analytics.com, reject
 host, safebrowsing.googleapis.com, reject
 host-suffix, doubleclick.net, reject
 host-suffix, googleadservices.com, reject
 host-suffix, googleadsserving.cn, reject
 host-suffix, googlesyndication.com, reject
 host-suffix, googletagservices.com, reject
-host-suffix, googletagmanager.com, reject
 host-suffix, video-ad-stats.googlesyndication.com, reject
 host-suffix, tpc.googlesyndication.com, reject
 host-suffix, pagead.google.com, reject
@@ -901,7 +888,6 @@ host, g.koowo.com, reject
 host, kgmobilestat.kugou.com, reject
 host, kgmobilestatbak.kugou.com, reject
 host, mobilelog.kugou.com, reject
-host, adsfile.bssdlbig.kugou.com, reject
 host, pgdt.gtimg.com, reject
 host, adsmind.gdtimg.com, reject
 host-keyword, searchrecommend.kugou.com, reject
@@ -1105,7 +1091,6 @@ host, ad.seeyouyima.com, reject
 
 # > 买单吧
 host-suffix, c-hzgt2.getui.com, reject
-host-suffix, c-hzgt2.getui.com, reject
 host-suffix, gs.getui.com, reject
 
 # > 民生银行
@@ -1150,12 +1135,10 @@ host, floor.bz.mgtv.com, reject
 host, img.da.mgtv.com, reject
 host, layer.bz.mgtv.com, reject
 host, mob.bz.mgtv.com, reject
-host, mobile.da.mgtv.com, reject
 host, rc-topic-api.bz.mgtv.com, reject
 host, v2.da.mgtv.com, reject
 host, video.da.mgtv.com, reject
 host, vip.bz.mgtv.com, reject
-host, ys.da.mgtv.com, reject
 host-suffix, mobile2.da.mgtv.com, reject
 host-suffix, cdn.cmop.mgtv.com, reject
 host-suffix, cmop.mgtv.com, reject
@@ -1234,9 +1217,6 @@ host, tangram.e.qq.com, reject
 host, tmeadbak.y.qq.com, reject
 host-suffix, imtmp.net, reject
 host, tmeadcomm.y.qq.com, reject
-host, ad.tencentmusic.com, reject
-host, adstats.tencentmusic.com, reject
-host, tmead.y.qq.com, reject
 host-suffix, rqd.qq.com, reject
 host-suffix, wup.imtt.qq.com, reject
 host-suffix, gdt.qq.com, reject
@@ -1258,7 +1238,6 @@ host, ad-cdn.qingting.fm, reject
 host, cdn-new-ad.wtzw.com, reject
 host, a-remad.qm989.com, reject
 host, mobads.baidu.com, reject
-host-suffix, gdt.qq.com, reject
 host, qzs.gdtimg.com, reject
 host, mobads-pre-config.cdn.bcebos.com, reject
 host, pgdt.ugdtimg.com, reject
@@ -1367,7 +1346,6 @@ host-suffix, brand.sogou.com, reject
 host-suffix, bsiet.husky.sogou.com, reject
 # 屏蔽京东和搜狗收集信息 @jFrecht
 host-suffix, jdqd.jd.com, reject
-host-suffix, shouji.sougou.com, reject
 host-suffix, cpc.sogou.com, reject
 host-suffix, fair.sogou.com, reject
 host-suffix, files2.sogou.com, reject
@@ -1435,7 +1413,6 @@ host-suffix, push-service-ios.sginput.qq.com, reject
 host, ads-shopping.shouqianba.com, reject
 
 # > 什么值得买
-host, aaid.uyunad.com, reject
 host, acs4baichuan.m.taobao.com, reject
 host, adashxgc.ut.taobao.com, reject
 host, analytics-api.smzdm.com, reject
@@ -1477,7 +1454,6 @@ host-suffix, urls.api.twitter.com, reject
 # > TubeMax
 host-suffix, adjust.com, reject
 host-suffix, applvn.com, reject
-host-suffix, app-measurement.com, reject
 host-suffix, pangle.io, reject
 host-suffix, applovin.com, reject
 host-suffix, appier.net, reject
@@ -1504,7 +1480,6 @@ host-suffix, inhousedsp.com, reject
 host-suffix, i.sng.link, reject
 host-suffix, inner-active.mobi, reject
 host-suffix, richmob.cn, reject
-host-suffix, amazon-adsystem.com, reject
 host-suffix, ads.pubmatic.com, reject
 host-suffix, bidder.criteo.com, reject
 host-suffix, gum.criteo.com, reject
@@ -1512,11 +1487,7 @@ host-suffix, smaato.net, reject
 host-suffix, spadsync.com, reject
 host-suffix, ads.inmobi.com, reject
 #host-suffix, akamaized.net, reject
-host-suffix, spadsync.com, reject
-host-suffix, tpc.googlesyndication.com, reject
-host-suffix, googleadsserving.cn, reject
 host-suffix, googleads.g.doubleclick.net, reject
-host-suffix, inner-active.mobi, reject
 host-suffix, 4dvertible.com, reject
 host-suffix, smadex.com, reject
 
@@ -1580,21 +1551,6 @@ host-suffix, aeventlog.beacon.qq.com, reject
 host-suffix, analy.qq.com, reject
 host-suffix, astrategy.beacon.qq.com, reject
 host-suffix, rp.crasheye.cn, reject
-host-suffix, cmshow.gtimg.cn, reject
-host-suffix, discuz.gtimg.cn, reject
-host-suffix, gu.qlogo.cn, reject
-host-suffix, py.qlogo.cn, reject
-host-suffix, py2.qlogo.cn, reject
-host-suffix, beacon.gtimg.com, reject
-host-suffix, bla.gtimg.com, reject
-host-suffix, lb.gtimg.com, reject
-host-suffix, pgdt.gtimg.com, reject
-host-suffix, ra.gtimg.com, reject
-host-suffix, splashqqlive.gtimg.com, reject
-host-suffix, swa.gtimg.com, reject
-host-suffix, tui.gtimg.com, reject
-host-suffix, wa.gtimg.com, reject
-host-suffix, wb.gtimg.com, reject
 
 # > 腾讯智慧
 host-suffix, tencentmind.com, reject
@@ -1690,28 +1646,20 @@ host, holmeshelptest.uc.cn, reject
 host-suffix, ads.uc.cn, reject
 host-suffix, adslot.uc.cn, reject
 host-suffix, alissl.ucdl.pp.uc.cn, reject
-host-suffix, api.mp.uc.cn, reject
-host-suffix, api.open.uc.cn, reject
-host-suffix, applog.uc.cn, reject
 host-suffix, applogios.uc.cn, reject
 host-suffix, bench.uc.cn, reject
 host-suffix, client.tv.uc.cn, reject
 host-suffix, coral-task.uc.cn, reject
 host-suffix, dispatcher.upmc.uc.cn, reject
 host-suffix, hcadv.video.ums.uc.cn, reject
-host-suffix, hao.uc.cn, reject
 host-suffix, lobmuc.cn, reject
 host-suffix, open-uc.cn, reject
-host-suffix, puds.test.uae.uc.cn, reject
 ;host-suffix, t.uc.cn, reject
-host-suffix, track.uc.cn, reject
 host-suffix, wmedia-track.uc.cn, reject
-host-suffix, woodpecker.uc.cn, reject
 host, gecko-pangle-lf.snssdk.com, reject
 host, mercury-sdk.snssdk.com, reject
 host, tbm.snssdk.com, reject
 host, toblog.ctobsnssdk.com, reject
-host, tnc3-aliec2.snssdk.com, reject
 host-suffix, kwurl.ucweb.com, reject
 host-suffix, uc9.ucweb.com, reject
 host-suffix, ucus.ucweb.com, reject
@@ -2008,46 +1956,6 @@ host-suffix, interest.mix.sina.com.cn, reject
 host-suffix, s.img.mix.sina.com.cn, reject
 host-suffix, motu.p4p.sina.com.cn, reject
 host-suffix, count.video.sina.com.cn, reject
-host-suffix, sinaaliyun.cn, reject
-host-suffix, ad.sina.com.cn, reject
-host-suffix, ad4.sina.com.cn, reject
-host-suffix, adbox.sina.com.cn, reject
-host-suffix, counter.sina.com.cn, reject
-host-suffix, current.sina.com.cn, reject
-host-suffix, d0.sina.com.cn, reject
-host-suffix, d00.sina.com.cn, reject
-host-suffix, d1.sina.com.cn, reject
-host-suffix, d2.sina.com.cn, reject
-host-suffix, d3.sina.com.cn, reject
-host-suffix, d4.sina.com.cn, reject
-host-suffix, d5.sina.com.cn, reject
-host-suffix, d6.sina.com.cn, reject
-host-suffix, d7.sina.com.cn, reject
-host-suffix, d8.sina.com.cn, reject
-host-suffix, d9.sina.com.cn, reject
-host-suffix, dcads.sina.com.cn, reject
-host-suffix, p4p.sina.com.cn, reject
-host-suffix, pfp.sina.com.cn, reject
-host-suffix, rm.sina.com.cn, reject
-host-suffix, sax.sina.com.cn, reject
-host-suffix, saxn.sina.com.cn, reject
-host-suffix, saxs.sina.com.cn, reject
-host-suffix, sbeacon.sina.com.cn, reject
-host-suffix, slog.sina.com.cn, reject
-host-suffix, woocall.sina.com.cn, reject
-host-suffix, img.amp.ad.sina.com.cn, reject
-host-suffix, img.adbox.sina.com.cn, reject
-host-suffix, m.beacon.sina.com.cn, reject
-host-suffix, r.dmp.sina.com.cn, reject
-host-suffix, int.dpool.sina.com.cn, reject
-host-suffix, mg.games.sina.com.cn, reject
-host-suffix, adm.leju.sina.com.cn, reject
-host-suffix, staticadm.leju.sina.com.cn, reject
-host-suffix, cre.mix.sina.com.cn, reject
-host-suffix, interest.mix.sina.com.cn, reject
-host-suffix, s.img.mix.sina.com.cn, reject
-host-suffix, motu.p4p.sina.com.cn, reject
-host-suffix, count.video.sina.com.cn, reject
 host-suffix, 2016.sina.cn, reject
 host-suffix, cre-dp.sina.cn, reject
 host-suffix, dmp.sina.cn, reject
@@ -2203,9 +2111,6 @@ DOMAIN, yk-ssp.ad.youku.com, reject
 DOMAIN, ykad-data.youku.com, reject
 DOMAIN, ad.mobile.youku.com, reject
 host-suffix, ad.api.3g.tudou.com, reject
-host-suffix, ad.api.3g.youku.com, reject
-host-suffix, ad.api.mobile.youku.com, reject
-host-suffix, gamex.mobile.youku.com, reject
 # host-suffix, actives.youku.com, reject
 # host-suffix, store.tv.api.3g.youku.com, reject
 # host-suffix, store.xl.api.3g.youku.com, reject
@@ -2228,14 +2133,8 @@ host-suffix, gamex.mobile.youku.com, reject
 # host-suffix ,mobilemsg.youku.com, reject
 # host-suffix, msg.youku.com, reject
 # host-suffix, myes.youku.com, reject
-host-suffix, p.l.youku.com, reject
-host-suffix, r.l.youku.com, reject
-host-suffix, v.l.youku.com, reject
 host-suffix, l.ykimg.com, reject
 host-suffix, p-log.ykimg.com, reject
-host-suffix, s.p.youku.com, reject
-host-suffix, tdrec.youku.com, reject
-host-suffix, test.ott.youku.com, reject
 # host-suffix, stat.youku.com, reject
 # host-suffix, urchin.lstat.youku.com, reject
 # host-suffix, val.api.youku.com, reject
@@ -2419,20 +2318,15 @@ host-suffix, extlog.snssdk.com, reject
 host-suffix, sdfp.snssdk.com, reject
 host-suffix, temai.snssdk.com, reject
 host-suffix, xlog.snssdk.com, reject
-host-suffix, ad.toutiao.com, reject
-host-suffix, dm.toutiao.com, reject
-host-suffix, dsp.toutiao.com, reject
-host-suffix, nativeapp.toutiao.com, reject
-host-suffix, partner.toutiao.com, reject
-host-suffix, track.toutiao.com, reject
-host-suffix, dm.pstatp.com, reject
-host-suffix, pb3.pstatp.com, reject
-host-suffix, s3a.pstatp.com, reject
 
 # > 作业帮
 host-suffix, bu01.zybang.com, reject
 host-suffix, bu02.zybang.com, reject
 
-
-
-
+# 香色源QX规则合并 2026-12-27 (3源修复v3+8源升级版拆分并入)
+host-suffix, magsrv.com, reject
+host-suffix, pemsrv.com, reject
+host-suffix, jads.co, reject
+host-suffix, decoratedmulesanta.com, reject
+host, push.zhanzhang.baidu.com, reject
+host-suffix, bytegoofy.com, reject

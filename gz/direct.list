@@ -272,7 +272,6 @@ HOST-SUFFIX,xteko.com,DIRECT
 HOST-SUFFIX,93cdn.com,DIRECT
 HOST-SUFFIX,kanxv1.com,DIRECT
 HOST-SUFFIX,xbv2608.com,DIRECT
-HOST-SUFFIX,putian.750319.xyz,DIRECT
 HOST-SUFFIX,dfjj91.com,DIRECT
 host-wildcard, cdn.qd.je, direct
 host-wildcard, cdn6.cc.cd, direct
@@ -285,12 +284,10 @@ host, gwt2.mql5.com, direct
 host, metatraderweb.app, direct
 host, comate.baidu.com, direct
 host, cookieodd.com, direct
-host, ios.cfw.guide，direct
-host, yfamilys.com，direct
-host, whatshub.top，direct
-host, helloapple.cn，direct
-host, ddgksf2013.top，direct
-HOST-SUFFIX,750319.xyz,direct
+host, ios.cfw.guide, direct
+host, yfamilys.com, direct
+host, whatshub.top, direct
+host, helloapple.cn, direct
 host-wildcard,*.jzj9999.com,direct
 host-wildcard,*.evyccjk.cc,direct
 host,pwa1.yibzdjo.cc,direct
@@ -321,12 +318,10 @@ host,aktv.top,direct
 host,v2h.jdshipin.com,direct
 host,geolocation.onetrust.com,direct
 host-wildcard,*.cloudflareinsights.com,direct
-host-wildcard,*.cloudflare.com,direct
 host-wildcard,*.chen168.us.kg,direct
 host,flynb.site,direct
 host,kuxingtianxia.us.kg,direct
 host,mirror.ghproxy.com,direct
-host,fastly.jsdelivr.net,direct
 host,gsp64-ssl.ls.apple.com,direct
 host-suffix,lacal,direct
 host,sub.danhu.ml,direct
@@ -339,9 +334,7 @@ host,ad.12306.cn,direct
 
 
 host-suffix,vod.ffzy-plays50.com,direct
-host-suffix,750319.xyz,direct
 
-host-suffix,xteko.com,direct
 host,dig.bdurl.net,direct
 
 # 中国移动 10086/cmcc
@@ -355,3 +348,9 @@ host-suffix,cmccb2b.com,direct
 host-suffix,cmcc,direct
 host-suffix,139.com,direct
 host-suffix,migu.cn,direct
+
+# 香色源QX规则合并 2026-12-27 (3源修复v3+8源升级版拆分并入)
+host-suffix, idejian.com, direct
+host-suffix, nw8.cc, direct
+host-suffix, biduwenxue.com, direct
+host-suffix, aliyuncs.com, direct
