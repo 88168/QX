@@ -2540,6 +2540,8 @@ DOMAIN,h5.zhihuav.com,PROXY
 DOMAIN-SUFFIX,mtime.info,PROXY
 DOMAIN,gitlab.com,PROXY
 DOMAIN,testflight.apple.com,PROXY
+DOMAIN,beta.apple.com,PROXY
+DOMAIN-KEYWORD,testflight,PROXY
 # > fileball
 DOMAIN,aliyun.example.com,PROXY
 # > Google Voice

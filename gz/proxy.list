@@ -79,6 +79,8 @@ host, porntube.cool, proxy
  host-wildcard,*.mtime.info,proxy  
  host,gitlab.com,proxy  
  host,testflight.apple.com,proxy 
+ host,beta.apple.com,proxy
+ host-keyword,testflight,proxy
  
  # > fileball  
  host,aliyun.example.com,proxy
