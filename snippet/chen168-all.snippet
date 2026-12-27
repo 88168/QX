@@ -1,0 +1,83 @@
+# chen168 QX重写合集 2026-12-27
+# snippet/ 全部7个snippet合并于此，每段标签注明来源文件；引用本文件 opt-parser=false
+# 注意: 黄豆实验版与脚本版同接口冲突已注释；随机签到是[task_local]定时任务不能进重写，已注释保留（conf里已有）
+
+# ===== [chen168去广告重写] 来源: snippet/chen168-rewrite.snippet =====
+# chen168 本地重写归类 2026-12-27（去广告/跳转/YouTube翻译）
+^https?://(www\.)?g\.cn($|/.*) url 302 https://www.google.com$2
+^https?://(www\.)?google\.cn($|/.*) url 302 https://www.google.com$2
+^https://wm\.your0tube\.com/a\.js url reject
+^https://wm\.your0tube\.com/b\.js url reject
+^https://wm\.your0tube\.com/a300\.html url reject
+^https://wm\.your0tube\.com/b300\.html url reject
+^https?://res\.app\.coc\.10086\.cn/qwhdcdn_cmcc-cs_cn/prd-mgcenter/ url reject-200
+^https?:\/\/((api|iservice)\.ys7\.com|(.+\.ezvizlife\.com))\/api\/v\d\/(ad|splash|promotion)\/ url reject-dict
+^https:\/\/midc\.cdn-static\.abchina\.com\.cn\/distributecenterimg\/file\/download\/(7c7d) url reject
+^https?:\/\/wxa\.wxs\.qq\.com\/wxad\/ url reject-200
+^https?:\/\/wximg\.wxs\.qq\.com\/wxad\/ url reject-200
+^https:\/\/ne\.gdsz\.sinopec\.com\/gateway\/api\/omp\/mt\/appAdvertising\/queryAdvertisingByParams url reject-dict
+^https?:\/\/(-?\w+)\.(pangolin|pangle|pglstat)\.com url reject-200
+^https?:\/\/mi\.gdt\.qq\.com url reject-200
+^https?:\/\/.*\.jin10\.com\/flash\/.* url reject-200
+^https?:\/\/.*\.jin10\.com\/ad\/.* url reject-dict
+^https?:\/\/.*\.jin10\.com\/pop\/.* url reject-dict
+^https?:\/\/.*\.jin10\.com\/.*\/config url reject-dict
+^https?:\/\/.*\.jin10\.com\/v\d\/common\/startup url reject-dict
+https:\/\/www.youtube.com\/api\/timedtext\?.+&lang=(?!zh)((?!&tlang=zh\-Hans).)*$ url request-header \sHTTP/1\.1(\r\n) request-header &tlang=zh-Hans HTTP/1.1$1
+
+# ===== [中国移动签到抓取] 来源: snippet/yd.snippet =====
+#name = 中国移动签到-Zen远程版
+#author = TG@ZenMoFiShi
+#update = 2026-12-27
+# 远程引用版: 脚本走远程地址 https://qx.750319.xyz/QX/main/js/yd.js，无需放本地脚本目录
+# 原远程脚本 SHA256: 37b104a28636f025f766bab9c673a39c5270b67e887828ea4da7a52016fa4600
+# 与 v8.1 并行试: 两套同号，8:05 先后签到，第二个会回读显示已签，属正常
+# 抓取: 进中国移动 App 签到页一次；autoLogin 模板需冷启动 App 一次抓取
+^https:\/\/wx\.10086\.cn\/qwhdhub\/api\/mark\/ url script-request-header https://qx.750319.xyz/QX/main/js/yd.js
+^https:\/\/wx\.10086\.cn\/qwhdhub\/qwhdmark\/ url script-response-header https://qx.750319.xyz/QX/main/js/yd.js
+^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin url script-request-body https://qx.750319.xyz/QX/main/js/yd.js
+^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin url script-response-body https://qx.750319.xyz/QX/main/js/yd.js
+^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin url script-request-body https://qx.750319.xyz/QX/main/js/yd.js
+^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin url script-response-body https://qx.750319.xyz/QX/main/js/yd.js
+
+# ===== [番茄小说去广告] 来源: snippet/fanqie-adblock.snippet =====
+# 番茄小说去广告（QX网络版，源自fanqiehehe.dylib的3个广告Hook等价拦截）
+# dylib原Hook: BUSplashAdView setSlot(开屏) / BDReaderViewController tryGetInsertedVC(阅读插页) / SSAdReaderCommonEntranceView(阅读广告入口)
+# QX不能Hook界面，只能拦广告SDK请求；已缓存广告需清App缓存/重装后生效。VIP/金币不在此内。
+^https?:\/\/[^\/]*(pangolin-sdk-toutiao\.com|byteadverts\.com|pangle\.io|adssdk\.com|tobidad\.com|tobidad\.cn)\/ url reject
+^https?:\/\/[^\/]*(snssdk\.com|toutiaoapi\.com|zijieapi\.com)\/[^?]*\/(splash|insert_ad|reader_ad|ad_entrance)[^\/]*(\/|\?|$) url reject
+
+# ===== [黄豆短剧去广告（脚本版）] 来源: snippet/huangdou-adblock.snippet =====
+#name=黄豆短剧去广告
+#desc=仅去广告（开屏/弹窗/播放广告策略/Banner），不含VIP解锁。移植自 huangdou.snippet，规则收窄至4个广告接口，解锁类接口不触发。
+#author=Yu9191 Rewrite（原脚本）；chen168 移植收窄
+#homepage=https://huangdouduanju.pages.dev
+#date=2026-12-23
+^https?:\/\/(cocoaview\.cc|yqvfcdnx\.cc|xqd6eax7z\.cc|qzvf929zt\.cc|hj4dt7g3\.cc|euf856ycnq\.cc|fcfmwa53zt\.cc|nq9p24s9\.cc|d3fb8wntg6\.cc|j5sfdmm4\.cc|c4d5heq9z4\.cc|oizllcyh\.cc|wutgpzuv\.cc|kkdrep8cb2\.cc|pmihlvee\.cc|hooqkujp\.cc|iwgsqufx\.cc|eyeonneb\.cc|hdmgdj\.com|sxqirtho\.top|qicuknlj\.top|ferncider\.cc|hvthtcpa\.top|onyxripple\.cc|vivifable\.top|kucvcxrv\.cc|larkgarden\.top|niniharbor\.top|larksummit\.icu|lzlukvca\.cc)\/api\/(system\/info|ad\/policy|system\/playEntryAds|up\/bannerList) url script-response-body https://qx.750319.xyz/QX/main/js/huangdou.js
+
+# ===== [黄豆短剧去广告（路径拒绝实验版，无JS）] 来源: snippet/huangdou-reject.snippet =====
+# [已注释] 与上面黄豆脚本版同接口，避免重复/冲突；要用实验版先停脚本版再取消本段注释
+#name=黄豆短剧去广告（路径拒绝实验版，无JS）
+#desc=不引用任何JS，按路径拒绝3个纯广告接口。system/info混有系统配置不在内，开屏广告可能仍在。未真机实测，App若报错/重试请停用，改用gz/huangdou-adblock.snippet。
+#date=2026-12-23
+# ^https?:\/\/(cocoaview\.cc|yqvfcdnx\.cc|xqd6eax7z\.cc|qzvf929zt\.cc|hj4dt7g3\.cc|euf856ycnq\.cc|fcfmwa53zt\.cc|nq9p24s9\.cc|d3fb8wntg6\.cc|j5sfdmm4\.cc|c4d5heq9z4\.cc|oizllcyh\.cc|wutgpzuv\.cc|kkdrep8cb2\.cc|pmihlvee\.cc|hooqkujp\.cc|iwgsqufx\.cc|eyeonneb\.cc|hdmgdj\.com|sxqirtho\.top|qicuknlj\.top|ferncider\.cc|hvthtcpa\.top|onyxripple\.cc|vivifable\.top|kucvcxrv\.cc|larkgarden\.top|niniharbor\.top|larksummit\.icu|lzlukvca\.cc)\/api\/(ad\/policy|system\/playEntryAds|up\/bannerList) url reject-dict
+
+# ===== [IPA快捷安装] 来源: snippet/ipa-installer.snippet =====
+# IPA应用辅助安装 (NobyDa) chen168镜像，脚本走qx代理
+^https:\/\/nobyda.app/(install|download) url script-analyze-echo-response https://qx.750319.xyz/NobyDa/Script/master/IPA-Installer/IPA-Installer.js
+
+# ===== [随机时刻签到任务] 来源: snippet/random-gate-tasks.snippet =====
+# [已注释] 定时任务行不能放在远程重写里，放conf的[task_local]；此处仅留档注明来源
+#name = 随机时刻签到任务(52pojie/酷狗VIP/移动)
+#author = chen168
+# 2026-12-27 随机时刻版: 任务每10分钟触发, 当天首次随机定8:00起2小时内执行时刻, 到点执行一次
+# 用法: 三个 js 走远程地址 qx.750319.xyz, 无需放本地脚本目录, 下面三行并入 [task_local]
+# 改窗口: 改小时段即可, 例 */10 7-9 表示7:00起2小时内随机; 末尾多触发的1小时是过点补跑保险, 执行完自动跳过
+# 注意: 旧的单次定时任务(如 0 9 / 5 8)要删掉或禁用, 只留下面每10分钟这条, 否则首次触发时刻被旧任务带偏
+# 重写抓取(进App抓Cookie)不受影响, 照常立即执行
+# */10 8-10 * * * https://qx.750319.xyz/QX/main/js/52pojie.js, tag=吾爱破解签到, enabled=true
+# */10 8-10 * * * https://qx.750319.xyz/QX/main/js/kugou_vip.js, tag=酷狗领取VIP, enabled=true
+# */10 8-10 * * * https://qx.750319.xyz/QX/main/js/yd.js, tag=中国移动签到, enabled=true
+
+# ===== [MITM] hostname合并去重（来源: 上面各snippet） =====
+hostname = *.ys7.com, *.ezvizlife.com, osg-open.sgcc.com.cn, auth.alipan.com, auth.aliyundrive.com, *.wxs.qq.com, *.7yhgyt.com, ne.gdsz.sinopec.com, *.kuwo.cn, *.amap.com, api.wsgw-rewrite.com, www.youtube.com, api.caiyunapp.com, midc.cdn-static.abchina.com.cn, *.jin10.com, wxa.wxs.qq.com, wximg.wxs.qq.com, *.pangolin.com, *.pangle.com, mi.gdt.qq.com, *.ssjt99.com, res.app.coc.10086.cn, wm.your0tube.com, g.cn, www.g.cn, google.cn, www.google.cn, nobyda.app, wx.10086.cn, client.app.coc.10086.cn, *.pangolin-sdk-toutiao.com, *.byteadverts.com, *.pangle.io, *.adssdk.com, *.tobidad.com, *.tobidad.cn, cocoaview.cc, *.cocoaview.cc, yqvfcdnx.cc, *.yqvfcdnx.cc, xqd6eax7z.cc, *.xqd6eax7z.cc, qzvf929zt.cc, *.qzvf929zt.cc, hj4dt7g3.cc, *.hj4dt7g3.cc, euf856ycnq.cc, *.euf856ycnq.cc, fcfmwa53zt.cc, *.fcfmwa53zt.cc, nq9p24s9.cc, *.nq9p24s9.cc, d3fb8wntg6.cc, *.d3fb8wntg6.cc, j5sfdmm4.cc, *.j5sfdmm4.cc, c4d5heq9z4.cc, *.c4d5heq9z4.cc, oizllcyh.cc, *.oizllcyh.cc, wutgpzuv.cc, *.wutgpzuv.cc, kkdrep8cb2.cc, *.kkdrep8cb2.cc, pmihlvee.cc, *.pmihlvee.cc, hooqkujp.cc, *.hooqkujp.cc, iwgsqufx.cc, *.iwgsqufx.cc, eyeonneb.cc, *.eyeonneb.cc, hdmgdj.com, *.hdmgdj.com, sxqirtho.top, *.sxqirtho.top, qicuknlj.top, *.qicuknlj.top, ferncider.cc, *.ferncider.cc, hvthtcpa.top, *.hvthtcpa.top, onyxripple.cc, *.onyxripple.cc, vivifable.top, *.vivifable.top, kucvcxrv.cc, *.kucvcxrv.cc, larkgarden.top, *.larkgarden.top, niniharbor.top, *.niniharbor.top, larksummit.icu, *.larksummit.icu, lzlukvca.cc, *.lzlukvca.cc
