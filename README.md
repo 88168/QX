@@ -21,7 +21,7 @@ raw 链接格式：`https://raw.githubusercontent.com/88168/QX/main/<文件夹>/
 - `direct.list` / `proxy.list` / `reject.list` — 三大分流规则（QX 正在引用，**不要改名/移动**）
 - `chen168香色-QX规则-3源修复v3.list` — 香色三源修复规则（现行）
 - `chen168香色-QX规则-8源升级版.list` — 旧版
-- `huangdou-adblock.snippet` / `huangdou-reject.snippet` — 黄豆去广告（归 snippet/，gz 里保留旧链接）
+- `huangdou-adblock.snippet` / `huangdou-reject.snippet` — 黄豆去广告（只在 snippet/，gz 重复副本已删）
 - `icon/kugou.png` — 酷狗图标（图片二进制无法经连接器搬移，暂留此处；网页手动上传到根 icon/ 后再删）
 
 ### js/ 重写脚本（2026-12-27 已与 gz/js 合并，gz/js 重复副本已删，以根目录 js/ 为准）
