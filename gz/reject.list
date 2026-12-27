@@ -2340,3 +2340,8 @@ host-suffix, byteadverts.com, reject
 host-suffix, adssdk.com, reject
 host-suffix, tobidad.com, reject
 host-suffix, tobidad.cn, reject
+
+# 中国移动去广告 2026-12-28 (cmcc.sgmodule 净化与签到)
+host, cfgc.zztfly.com, reject
+host, cfgc.flysleep.cn, reject
+host, ad.mcloud.139.com, reject
