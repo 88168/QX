@@ -2784,6 +2784,9 @@ DOMAIN-SUFFIX,langrenxiaoshuo.com,PROXY
 DOMAIN-SUFFIX,crxs.me,PROXY
 # GitHub raw 明确走代理 2026-12-28 (来源: gz/proxy.list)
 DOMAIN-SUFFIX,raw.githubusercontent.com,PROXY
+# GitHub 明确走代理 2026-12-28 (来源: gz/proxy.list)
+DOMAIN-SUFFIX,github.com,PROXY
+DOMAIN-SUFFIX,api.github.com,PROXY
 
 [Rewrite]
 # ===== [chen168去广告重写] 来源: snippet/chen168-rewrite.snippet =====
