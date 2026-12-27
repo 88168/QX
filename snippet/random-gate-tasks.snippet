@@ -1,12 +1,12 @@
 #!name = 随机时刻签到任务(52pojie/酷狗VIP/移动)
 #!author = chen168
 # 2026-12-27 随机时刻版: 任务每10分钟触发, 当天首次随机定8:00起2小时内执行时刻, 到点执行一次
-# 用法: 三个 js 放 QX 本地脚本目录(或把文件名换成 raw 链接), 下面三行并入 [task_local]
+# 用法: 三个 js 走远程地址 qx.750319.xyz, 无需放本地脚本目录, 下面三行并入 [task_local]
 # 改窗口: 改小时段即可, 例 */10 7-9 表示7:00起2小时内随机; 末尾多触发的1小时是过点补跑保险, 执行完自动跳过
 # 注意: 旧的单次定时任务(如 0 9 / 5 8)要删掉或禁用, 只留下面每10分钟这条, 否则首次触发时刻被旧任务带偏
 # 重写抓取(进App抓Cookie)不受影响, 照常立即执行
 
 [task_local]
-*/10 8-10 * * * 52pojie.js, tag=吾爱破解签到, enabled=true
-*/10 8-10 * * * kugou_vip.js, tag=酷狗领取VIP, enabled=true
-*/10 8-10 * * * yd.js, tag=中国移动签到, enabled=true
+*/10 8-10 * * * https://qx.750319.xyz/QX/main/js/52pojie.js, tag=吾爱破解签到, enabled=true
+*/10 8-10 * * * https://qx.750319.xyz/QX/main/js/kugou_vip.js, tag=酷狗领取VIP, enabled=true
+*/10 8-10 * * * https://qx.750319.xyz/QX/main/js/yd.js, tag=中国移动签到, enabled=true
