@@ -1,5 +1,4 @@
 # chen168 本地重写归类 2026-12-27（去广告/跳转/YouTube翻译）
-[rewrite_local]
 ^https?://(www\.)?g\.cn($|/.*) url 302 https://www.google.com$2
 ^https?://(www\.)?google\.cn($|/.*) url 302 https://www.google.com$2
 ^https://wm\.your0tube\.com/a\.js url reject
@@ -21,5 +20,4 @@
 ^https?:\/\/.*\.jin10\.com\/v\d\/common\/startup url reject-dict
 https:\/\/www.youtube.com\/api\/timedtext\?.+&lang=(?!zh)((?!&tlang=zh\-Hans).)*$ url request-header \sHTTP/1\.1(\r\n) request-header &tlang=zh-Hans HTTP/1.1$1
 
-[mitm]
 hostname = *.ys7.com, *.ezvizlife.com, osg-open.sgcc.com.cn, auth.alipan.com, auth.aliyundrive.com, *.wxs.qq.com, *.7yhgyt.com, ne.gdsz.sinopec.com, *.kuwo.cn, *.amap.com, api.wsgw-rewrite.com, www.youtube.com, api.caiyunapp.com, midc.cdn-static.abchina.com.cn, *.jin10.com, wxa.wxs.qq.com, wximg.wxs.qq.com, *.pangolin.com, *.pangle.com, mi.gdt.qq.com, *.ssjt99.com, res.app.coc.10086.cn, wm.your0tube.com, g.cn, www.g.cn, google.cn, www.google.cn, nobyda.app
