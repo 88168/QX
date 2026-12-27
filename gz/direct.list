@@ -163,7 +163,6 @@ host-keyword,gsa.apple.com,direct
 host-keyword,ess.apple.com,direct
 # > 苹果app store
 host,itunes.apple.com,direct
-host, testflight.apple.com, direct
 # talkatone
 host,inner-active.mobi,direct
 host,mobilefuse.com,direct
@@ -270,7 +269,6 @@ host, outlivecloud-cdn.ysp.cctv.cn, direct
 
 HOST-SUFFIX,xteko.com,DIRECT
 HOST-SUFFIX,93cdn.com,DIRECT
-HOST-SUFFIX,kanxv1.com,DIRECT
 HOST-SUFFIX,xbv2608.com,DIRECT
 HOST-SUFFIX,dfjj91.com,DIRECT
 host-wildcard, cdn.qd.je, direct
@@ -320,7 +318,6 @@ host,geolocation.onetrust.com,direct
 host-wildcard,*.cloudflareinsights.com,direct
 host-wildcard,*.chen168.us.kg,direct
 host,flynb.site,direct
-host,kuxingtianxia.us.kg,direct
 host,mirror.ghproxy.com,direct
 host,gsp64-ssl.ls.apple.com,direct
 host-suffix,lacal,direct

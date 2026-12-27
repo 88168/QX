@@ -117,7 +117,6 @@ HOST-SUFFIX, musical.ly, proxy
 HOST-SUFFIX, pstatp.com, proxy
 HOST-SUFFIX, sgpstatp.com, proxy
 HOST-SUFFIX, sgsnssdk.com, proxy
-HOST-SUFFIX, snssdk.com, proxy
 HOST-SUFFIX, tik-tokapi.com, proxy
 HOST-SUFFIX, tiktok.com, proxy
 HOST-SUFFIX, tiktok.in, proxy
@@ -209,7 +208,6 @@ USER-AGENT,com.google.ios.youtubemusic*,proxy
 
 host, grok.com, proxy
 host, x.com, proxy
-HOST-SUFFIX,ads-twitter.com,proxy
 HOST-SUFFIX,periscope.tv,proxy
 HOST-SUFFIX,pscp.tv,proxy
 HOST-SUFFIX,t.co,proxy
