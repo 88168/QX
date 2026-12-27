@@ -1,8 +1,7 @@
 # chen168 QX 合集（分流+重写）2026-12-27
-# 一个文件两处引用（都必须 opt-parser=true，不要加 force-policy）：
-# [filter_remote]  本文件地址, tag=chen168分流合集, update-interval=172800, opt-parser=true, enabled=true
-# [rewrite_remote] 本文件地址, tag=chen168重写合集, update-interval=172800, opt-parser=true, enabled=true
-# 解析器按引用类型分别提取 [filter_local] 与 [rewrite_local]+[mitm]，互不干扰
+# 只引用一次（必须 opt-parser=true，不要加 force-policy）：
+# [rewrite_remote] 本文件地址, tag=chen168合集(分流+重写), update-interval=172800, opt-parser=true, enabled=true
+# QX混合规则: [filter_local]分流与[rewrite_local]重写+[mitm]同文件生效；删掉gz三条filter_remote与各snippet单独引用
 # 分流顺序与原 conf 一致：先 reject，再 direct，最后 proxy；proxy 已写成策略组名「🚀 节点手动选择」
 # 原 gz/direct.list、gz/proxy.list、gz/reject.list 与各 snippet 原文件保留未删
 
