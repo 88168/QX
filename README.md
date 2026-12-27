@@ -22,14 +22,13 @@ raw 链接格式：`https://raw.githubusercontent.com/88168/QX/main/<文件夹>/
 - `chen168香色-QX规则-3源修复v3.list` — 香色三源修复规则（现行）
 - `chen168香色-QX规则-8源升级版.list` — 旧版
 - `huangdou-adblock.snippet` / `huangdou-reject.snippet` — 黄豆去广告（归 snippet/，gz 里保留旧链接）
-- `js/`、`icon/` 子文件夹 — 历史位置，新文件改放根目录 js/、icon/
+- `icon/kugou.png` — 酷狗图标（图片二进制无法经连接器搬移，暂留此处；网页手动上传到根 icon/ 后再删）
 
-### js/ 重写脚本（现都在 gz/js/，复制归类后根目录 js/ 为准）
+### js/ 重写脚本（2026-12-27 已与 gz/js 合并，gz/js 重复副本已删，以根目录 js/ 为准）
 52pojie.js（吾爱破解签到）、95598.js（国家电网）、Cloudflare.js / CloudflareIP.js 等优选IP系列、ampDache.js、caiyun.js（彩云天气）、chonglian.js / 网络切断重连.js、jrcx.js、kugou_cookie.js / kugou_vip.js（酷狗）、net-lsp-x.js、skip-ad.js（跳开屏广告）、streaming-ui-check.js、switchMode.js
 
 ### icon/ 图标
-- `kugou.png`（现 gz/icon/，复制到根 icon/）
-- `txt` — 占位文件，可删
+- `kugou.png` — 暂在 gz/icon/（见上），新图标直接放根 icon/
 
 ### subscription/ 订阅
 暂空。节点订阅现由 daily-nodes 仓库自动生成（subscription-qx.txt），不在此手改；手动订阅以后放这里。
