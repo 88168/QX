@@ -1,3 +1,7 @@
+/* Loon兼容层(同yd.js): Loon无QX的$prefs/$notify/$task, 映射$persistentStore/$notification/$httpClient; 原脚本Env多平台逻辑不动 */
+(function(){if(typeof $prefs==="undefined"&&typeof $persistentStore!=="undefined"){globalThis.$prefs={valueForKey:function(k){return $persistentStore.read(k)},setValueForKey:function(v,k){return $persistentStore.write(v,k)}}}
+if(typeof $notify==="undefined"&&typeof $notification!=="undefined"){globalThis.$notify=function(t,s,b){$notification.post(t,s||"",b||"")}}
+if(typeof $task==="undefined"&&typeof $httpClient!=="undefined"){globalThis.$task={fetch:function(o){return new Promise(function(res,rej){var m=String(o.method||"GET").toLowerCase();var fn=$httpClient[m]||$httpClient.get;fn.call($httpClient,{url:o.url,headers:o.headers||{},body:o.body},function(e,r,d){e?rej(new Error(String(e))):res({statusCode:(r&&(r.status||r.statusCode))||0,headers:(r&&r.headers)||{},body:d||""})})})}}}})();
 /*
  * 酷狗领取VIP - 随机时刻版 (chen168, 2026-12-27)
  * 任务每10分钟触发: 当天首次随机定0~120分钟内执行时刻, 到点执行一次, 不长等待
