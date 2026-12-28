@@ -2929,17 +2929,17 @@ IP-CIDR6,2a0a:f280::/29,PROXY,no-resolve
 
 [Script]
 # [中国移动签到抓取]
-http-request ^https:\/\/wx\.10086\.cn\/qwhdhub\/api\/mark\/ script-path=https://qx.750319.xyz/QX/main/js/yd.js,requires-body=false,timeout=30,tag=中国移动签到抓取
+request if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdhub\/api\/mark\// then script("https://qx.750319.xyz/QX/main/js/yd.js?v=20261229") with tag="中国移动签到抓取", timeout=30, requires_body=false, enable=true
 # [中国移动签到抓取]
-http-response ^https:\/\/wx\.10086\.cn\/qwhdhub\/qwhdmark\/ script-path=https://qx.750319.xyz/QX/main/js/yd.js,requires-body=false,timeout=30,tag=中国移动签到抓取2
+response if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdhub\/qwhdmark\// then script("https://qx.750319.xyz/QX/main/js/yd.js?v=20261229") with tag="中国移动签到抓取2", timeout=30, requires_body=false, enable=true
 # [中国移动签到抓取]
-http-request ^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin script-path=https://qx.750319.xyz/QX/main/js/yd.js,requires-body=true,timeout=30,tag=中国移动签到抓取3
+request if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin/ then script("https://qx.750319.xyz/QX/main/js/yd.js?v=20261229") with tag="中国移动签到抓取3", timeout=30, requires_body=true, enable=true
 # [中国移动签到抓取]
-http-response ^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin script-path=https://qx.750319.xyz/QX/main/js/yd.js,requires-body=true,timeout=30,tag=中国移动签到抓取4
+response if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin/ then script("https://qx.750319.xyz/QX/main/js/yd.js?v=20261229") with tag="中国移动签到抓取4", timeout=30, requires_body=true, enable=true
 # [中国移动签到抓取]
-http-request ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin script-path=https://qx.750319.xyz/QX/main/js/yd.js,requires-body=true,timeout=30,tag=中国移动签到抓取5
+request if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin/ then script("https://qx.750319.xyz/QX/main/js/yd.js?v=20261229") with tag="中国移动签到抓取5", timeout=30, requires_body=true, enable=true
 # [中国移动签到抓取]
-http-response ^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin script-path=https://qx.750319.xyz/QX/main/js/yd.js,requires-body=true,timeout=30,tag=中国移动签到抓取6
+response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin/ then script("https://qx.750319.xyz/QX/main/js/yd.js?v=20261229") with tag="中国移动签到抓取6", timeout=30, requires_body=true, enable=true
 # [黄豆短剧去广告（脚本版）]
 http-response ^https?:\/\/(cocoaview\.cc|yqvfcdnx\.cc|xqd6eax7z\.cc|qzvf929zt\.cc|hj4dt7g3\.cc|euf856ycnq\.cc|fcfmwa53zt\.cc|nq9p24s9\.cc|d3fb8wntg6\.cc|j5sfdmm4\.cc|c4d5heq9z4\.cc|oizllcyh\.cc|wutgpzuv\.cc|kkdrep8cb2\.cc|pmihlvee\.cc|hooqkujp\.cc|iwgsqufx\.cc|eyeonneb\.cc|hdmgdj\.com|sxqirtho\.top|qicuknlj\.top|ferncider\.cc|hvthtcpa\.top|onyxripple\.cc|vivifable\.top|kucvcxrv\.cc|larkgarden\.top|niniharbor\.top|larksummit\.icu|lzlukvca\.cc)\/api\/(system\/info|ad\/policy|system\/playEntryAds|up\/bannerList) script-path=https://qx.750319.xyz/QX/main/js/huangdou.js,requires-body=true,timeout=30,tag=黄豆短剧去广告（脚本版）
 # [IPA快捷安装]

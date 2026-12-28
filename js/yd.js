@@ -291,7 +291,7 @@
     function cmccCaptureNotify(detail) {
         var st = cmccLoad();
         var now = Date.now();
-        if (st.ckNotifyAt && now - Number(st.ckNotifyAt) < 120000) return;
+        if (st.ckNotifyAt && now - Number(st.ckNotifyAt) < 15000) return;
         st.ckNotifyAt = now;
         cmccSave(st);
         cmccNotify("CK 已获取", detail || "之后会自动签到，也可先手动运行任务「中国移动签到」");
@@ -482,7 +482,7 @@
             if (tpl.tel) p.phone = String(tpl.tel);
             var hadTpl = !!cmccLoad().tpl;
             cmccUpdate(p);
-            if (!hadTpl) cmccCaptureNotify("自动登录模板已保存，可自动刷新 CK");
+            cmccCaptureNotify(hadTpl ? "自动登录模板已更新，可自动刷新 CK" : "自动登录模板已保存，可自动刷新 CK");
         }
     }
 
