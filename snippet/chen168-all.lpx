@@ -1,6 +1,7 @@
 #!name = chen168合集(分流+重写)
-#!desc = chen168-all.snippet 转 Loon 插件：分流(reject/direct/proxy)+去广告重写+脚本+签到定时。安装时 PROXY 策略选你的节点组(🚀 节点手动选择)。
+#!desc = chen168-all.snippet 转 Loon 插件：分流(reject/direct/proxy)+去广告重写+脚本+签到定时。安装时 PROXY 策略选你的节点组。Sub-Store脚本已镜像到本仓库js/(来源 sub-store-org/Sub-Store releases)。
 #!author = chen168
+#!icon = https://qx.750319.xyz/QX/main/icon/Proxy.png
 #!homepage = https://qx.750319.xyz/QX/main/snippet/chen168-all.lpx
 #!date = 2026-12-28
 # 由 chen168-all.snippet(QX) 自动转换，未真机验证；脚本为原 QX/通用脚本，Loon 兼容性以真机为准
@@ -590,7 +591,7 @@ DOMAIN-SUFFIX,tralog.ganji.com,REJECT
 # > 光大银行 阳光惠生活
 DOMAIN-KEYWORD,talk.bz.getui.com,REJECT
 # > 高德地图
-;host, restapi.amap.com, reject
+# host, restapi.amap.com, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
 DOMAIN-SUFFIX,adiu.amap.com,REJECT
 DOMAIN,aboard.apilocate.amap.com,REJECT
 DOMAIN,apiinit.amap.com,REJECT
@@ -780,7 +781,7 @@ DOMAIN-SUFFIX,bdlm.120askimages.com,REJECT
 DOMAIN-SUFFIX,ehd.baike.com,REJECT
 DOMAIN-SUFFIX,hdad.baike.com,REJECT
 # > 快手
-;host, js-ad.a.yximgs.com, reject
+# host, js-ad.a.yximgs.com, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
 DOMAIN-SUFFIX,e.kuaishou.com,REJECT
 DOMAIN-SUFFIX,cm.downloader.commercial.kuaishou.com,REJECT
 DOMAIN-SUFFIX,cm.ad.gifshow.com,REJECT
@@ -1067,15 +1068,15 @@ DOMAIN-SUFFIX,static.g.pptv.com,REJECT
 DOMAIN-KEYWORD,log-api.pangolin-sdk-toutiao-b.com,REJECT
 DOMAIN-KEYWORD,log-api.pangolin-sdk-toutiao.com,REJECT
 DOMAIN-KEYWORD,api-access.pangolin-sdk-toutiao.com,REJECT
-;host-keyword, snssdk.com, reject
-;host-keyword, mssdk.bytedance.com, reject
-;host-keyword, api.ribaoapi.com, reject
-;host-keyword, apps.bytesfield.com, reject
-;host-keyword, bytesmanager.com, reject
-;host-keyword, mssdk-bu.bytedance.com, reject
-;host-keyword, 365yg.com, reject
-;host-keyword, ppx.byteimg.com, reject
-;host-keyword, i.snssdk.com, reject
+# host-keyword, snssdk.com, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
+# host-keyword, mssdk.bytedance.com, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
+# host-keyword, api.ribaoapi.com, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
+# host-keyword, apps.bytesfield.com, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
+# host-keyword, bytesmanager.com, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
+# host-keyword, mssdk-bu.bytedance.com, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
+# host-keyword, 365yg.com, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
+# host-keyword, ppx.byteimg.com, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
+# host-keyword, i.snssdk.com, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
 # > QQ音乐
 DOMAIN,adstats.tencentmusic.com,REJECT
 DOMAIN,ad.tencentmusic.com,REJECT
@@ -1120,7 +1121,7 @@ DOMAIN,mobads-pre-config.cdn.bcebos.com,REJECT
 DOMAIN,pgdt.ugdtimg.com,REJECT
 # > 汽车之家
 DOMAIN-KEYWORD,adm3.autoimg.cn,REJECT
-;host-keyword, audid-api.taobao.com, reject
+# host-keyword, audid-api.taobao.com, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
 DOMAIN-KEYWORD,collectionpv.che168.com,REJECT
 DOMAIN-KEYWORD,adproxy.autohome.com,REJECT
 DOMAIN-KEYWORD,applogapi.autohome.com,REJECT
@@ -1195,7 +1196,7 @@ DOMAIN-SUFFIX,ad.mail.sohu.com,REJECT
 DOMAIN-SUFFIX,3rd.t.sohu.com,REJECT
 DOMAIN-SUFFIX,888.tv.sohu.com,REJECT
 # > 搜狗
-;host, indivi-cdn.shouji.sogou.com, reject
+# host, indivi-cdn.shouji.sogou.com, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
 DOMAIN-SUFFIX,epro.sogou.com,REJECT
 DOMAIN-SUFFIX,golden1.sogou.com,REJECT
 DOMAIN-SUFFIX,inte.sogou.com,REJECT
@@ -1274,7 +1275,7 @@ DOMAIN-SUFFIX,png.lu.sogoucdn.com,REJECT
 DOMAIN-SUFFIX,inte.theta.sogoucdn.com,REJECT
 DOMAIN-SUFFIX,dl.wan.sogoucdn.com,REJECT
 # > 搜狗输入法
-;host-keyword, business-cdn.shouji.sogou.com, reject
+# host-keyword, business-cdn.shouji.sogou.com, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
 DOMAIN-SUFFIX,push-service-ios.sginput.qq.com,REJECT
 # > 收钱吧
 # 买单小程序去广告
@@ -1507,7 +1508,7 @@ DOMAIN-SUFFIX,dispatcher.upmc.uc.cn,REJECT
 DOMAIN-SUFFIX,hcadv.video.ums.uc.cn,REJECT
 DOMAIN-SUFFIX,lobmuc.cn,REJECT
 DOMAIN-SUFFIX,open-uc.cn,REJECT
-;host-suffix, t.uc.cn, reject
+# host-suffix, t.uc.cn, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
 DOMAIN-SUFFIX,wmedia-track.uc.cn,REJECT
 DOMAIN,gecko-pangle-lf.snssdk.com,REJECT
 DOMAIN,mercury-sdk.snssdk.com,REJECT
@@ -2061,12 +2062,12 @@ DOMAIN,adshows.21cn.com,REJECT
 IP-CIDR,122.229.8.47/32,REJECT
 IP-CIDR,122.229.29.89/32,REJECT
 # > 中信银行
-;host-suffix, sis.jpush.io, reject
-;host-suffix, s.jpush.cn, reject
-;host-suffix, jpush.cn, reject
-;host-suffix, im64.jpush.cn, reject
-;host-suffix, im.jpush.cn, reject
-;host-suffix, jpush.html5.qq.com, reject
+# host-suffix, sis.jpush.io, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
+# host-suffix, s.jpush.cn, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
+# host-suffix, jpush.cn, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
+# host-suffix, im64.jpush.cn, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
+# host-suffix, im.jpush.cn, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
+# host-suffix, jpush.html5.qq.com, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
 # > 中华万年历
 DOMAIN-KEYWORD,lkme.cc,REJECT
 DOMAIN-KEYWORD,api.freed.so,REJECT
@@ -2415,7 +2416,7 @@ DOMAIN,yg.one,DIRECT
 DOMAIN,web.freecloud.ltd,DIRECT
 DOMAIN,convertio.co,DIRECT
 DOMAIN,etempmail.com,DIRECT
-USER-AGENT,*.750319.xyz,DIRECT
+# USER-AGENT,*.750319.xyz,DIRECT  # host-wildcard转换残留,已有DOMAIN-SUFFIX同域规则,2026-12-28注释
 DOMAIN-SUFFIX,750319.xyz,DIRECT
 DOMAIN,havoc.app,DIRECT
 DOMAIN,kkb.9901158.xyz,DIRECT
@@ -2704,7 +2705,7 @@ DOMAIN-SUFFIX,chromeexperiments.com,PROXY
 DOMAIN-SUFFIX,heroku.com,PROXY
 DOMAIN-SUFFIX,pubnub.com,PROXY
 # > Others
-DOMAIN-SUFFIX,易付通.cn,PROXY
+DOMAIN-SUFFIX,xn--bnq297cix3a.cn,PROXY
 DOMAIN-SUFFIX,bing.com,PROXY
 DOMAIN-SUFFIX,xbox.com,PROXY
 DOMAIN-KEYWORD,bing,PROXY
@@ -2751,9 +2752,9 @@ DOMAIN,amemv.com,PROXY
 DOMAIN-SUFFIX,tradingview.com,PROXY
 DOMAIN-SUFFIX,workers.dev,PROXY
 DOMAIN-SUFFIX,pages.dev,PROXY
-USER-AGENT,*.workers.dev,PROXY
+# USER-AGENT,*.workers.dev,PROXY  # host-wildcard转换残留,已有DOMAIN-SUFFIX同域规则,2026-12-28注释
 DOMAIN-SUFFIX,tianxiakuxing.workers.dev,PROXY
-USER-AGENT,*.pages.dev,PROXY
+# USER-AGENT,*.pages.dev,PROXY  # host-wildcard转换残留,已有DOMAIN-SUFFIX同域规则,2026-12-28注释
 DOMAIN,am-3bp.pages.dev,PROXY
 DOMAIN,kuxingge.serv00.net,PROXY
 DOMAIN-SUFFIX,chen168.ggff.net,PROXY
@@ -2892,9 +2893,9 @@ http-request ^https:\/\/nobyda.app/(install|download) script-path=https://qx.750
 # [微信重定向/公众号去广告]
 http-response ^https?:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad script-path=https://qx.750319.xyz/NobyDa/Script/master/QuantumultX/File/Wechat.js,requires-body=true,timeout=30,tag=微信重定向/公众号去广告
 # [Sub-store]
-http-request ^https?:\/\/sub\.store\/((download)|api\/(preview|sync|(utils\/node-info))) script-path=https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-1.min.js,requires-body=true,timeout=30,tag=Sub-store
+http-request ^https?:\/\/sub\.store\/((download)|api\/(preview|sync|(utils\/node-info))) script-path=https://qx.750319.xyz/QX/main/js/sub-store-1.min.js,requires-body=true,timeout=30,tag=Sub-store
 # [Sub-store]
-http-request ^https?:\/\/sub\.store script-path=https://github.com/sub-store-org/Sub-Store/releases/latest/download/sub-store-0.min.js,requires-body=true,timeout=30,tag=Sub-store
+http-request ^https?:\/\/sub\.store script-path=https://qx.750319.xyz/QX/main/js/sub-store-0.min.js,requires-body=true,timeout=30,tag=Sub-store
 # [BoxJs]
 http-request ^https?:\/\/(.+\.)?boxjs\.(com|net) script-path=https://qx.750319.xyz/chavyleung/scripts/master/box/chavy.boxjs.js,requires-body=true,timeout=30,tag=BoxJs
 # [海角(haijiao.js)]
