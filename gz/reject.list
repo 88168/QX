@@ -543,7 +543,6 @@ host, v6-novelapp.ixigua.com, reject
 host-suffix, novelapp.ixigua.com, reject
 host-suffix, default.ixigua.com, reject
 host, msync-im1-vip6-std.easemob.com, reject
-host, apd-pcdnwxlogin.teg.tencent-cloud.net, reject
 host, api.iegadp.qq.com, reject
 host-suffix, byteorge.com, reject
 
@@ -1218,7 +1217,6 @@ host, tmeadbak.y.qq.com, reject
 host-suffix, imtmp.net, reject
 host, tmeadcomm.y.qq.com, reject
 host-suffix, rqd.qq.com, reject
-host-suffix, wup.imtt.qq.com, reject
 host-suffix, gdt.qq.com, reject
 host-suffix, android.rqd.qq.com, reject
 host-suffix, e.qq.com, reject
