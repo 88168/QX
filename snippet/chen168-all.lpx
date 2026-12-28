@@ -2941,27 +2941,27 @@ request if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+
 # [中国移动签到抓取]
 response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin/ then script("https://qx.750319.xyz/QX/main/js/yd.js?v=20261229") with tag="中国移动签到抓取6", timeout=30, requires_body=true, enable=true
 # [黄豆短剧去广告（脚本版）]
-http-response ^https?:\/\/(cocoaview\.cc|yqvfcdnx\.cc|xqd6eax7z\.cc|qzvf929zt\.cc|hj4dt7g3\.cc|euf856ycnq\.cc|fcfmwa53zt\.cc|nq9p24s9\.cc|d3fb8wntg6\.cc|j5sfdmm4\.cc|c4d5heq9z4\.cc|oizllcyh\.cc|wutgpzuv\.cc|kkdrep8cb2\.cc|pmihlvee\.cc|hooqkujp\.cc|iwgsqufx\.cc|eyeonneb\.cc|hdmgdj\.com|sxqirtho\.top|qicuknlj\.top|ferncider\.cc|hvthtcpa\.top|onyxripple\.cc|vivifable\.top|kucvcxrv\.cc|larkgarden\.top|niniharbor\.top|larksummit\.icu|lzlukvca\.cc)\/api\/(system\/info|ad\/policy|system\/playEntryAds|up\/bannerList) script-path=https://qx.750319.xyz/QX/main/js/huangdou.js,requires-body=true,timeout=30,tag=黄豆短剧去广告（脚本版）
+response if ${url} ~= /^https?:\/\/(cocoaview\.cc|yqvfcdnx\.cc|xqd6eax7z\.cc|qzvf929zt\.cc|hj4dt7g3\.cc|euf856ycnq\.cc|fcfmwa53zt\.cc|nq9p24s9\.cc|d3fb8wntg6\.cc|j5sfdmm4\.cc|c4d5heq9z4\.cc|oizllcyh\.cc|wutgpzuv\.cc|kkdrep8cb2\.cc|pmihlvee\.cc|hooqkujp\.cc|iwgsqufx\.cc|eyeonneb\.cc|hdmgdj\.com|sxqirtho\.top|qicuknlj\.top|ferncider\.cc|hvthtcpa\.top|onyxripple\.cc|vivifable\.top|kucvcxrv\.cc|larkgarden\.top|niniharbor\.top|larksummit\.icu|lzlukvca\.cc)\/api\/(system\/info|ad\/policy|system\/playEntryAds|up\/bannerList)/ then script("https://qx.750319.xyz/QX/main/js/huangdou.js?v=20261229") with tag="黄豆短剧去广告（脚本版）", timeout=30, requires_body=true, enable=true
 # [IPA快捷安装]
-http-request ^https:\/\/nobyda.app/(install|download) script-path=https://qx.750319.xyz/NobyDa/Script/master/IPA-Installer/IPA-Installer.js,requires-body=true,timeout=30,tag=IPA快捷安装
+request if ${url} ~= /^https:\/\/nobyda.app\/(install|download)/ then script("https://qx.750319.xyz/NobyDa/Script/master/IPA-Installer/IPA-Installer.js?v=20261229") with tag="IPA快捷安装", timeout=30, requires_body=true, enable=true
 # [微信重定向/公众号去广告]
-http-response ^https?:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad script-path=https://qx.750319.xyz/NobyDa/Script/master/QuantumultX/File/Wechat.js,requires-body=true,timeout=30,tag=微信重定向/公众号去广告
+response if ${url} ~= /^https?:\/\/mp\.weixin\.qq\.com\/mp\/getappmsgad/ then script("https://qx.750319.xyz/NobyDa/Script/master/QuantumultX/File/Wechat.js?v=20261229") with tag="微信重定向/公众号去广告", timeout=30, requires_body=true, enable=true
 # [Sub-store]
-http-request ^https?:\/\/sub\.store\/((download)|api\/(preview|sync|(utils\/node-info))) script-path=https://qx.750319.xyz/QX/main/js/sub-store-1.min.js,requires-body=true,timeout=30,tag=Sub-store
+request if ${url} ~= /^https?:\/\/sub\.store\/((download)|api\/(preview|sync|(utils\/node-info)))/ then script("https://qx.750319.xyz/QX/main/js/sub-store-1.min.js?v=20261229") with tag="Sub-store", timeout=30, requires_body=true, enable=true
 # [Sub-store]
-http-request ^https?:\/\/sub\.store script-path=https://qx.750319.xyz/QX/main/js/sub-store-0.min.js,requires-body=true,timeout=30,tag=Sub-store2
+request if ${url} ~= /^https?:\/\/sub\.store/ then script("https://qx.750319.xyz/QX/main/js/sub-store-0.min.js?v=20261229") with tag="Sub-store2", timeout=30, requires_body=true, enable=true
 # [BoxJs]
-http-request ^https?:\/\/(.+\.)?boxjs\.(com|net) script-path=https://qx.750319.xyz/chavyleung/scripts/master/box/chavy.boxjs.js,requires-body=true,timeout=30,tag=BoxJs
+request if ${url} ~= /^https?:\/\/(.+\.)?boxjs\.(com|net)/ then script("https://qx.750319.xyz/chavyleung/scripts/master/box/chavy.boxjs.js?v=20261229") with tag="BoxJs", timeout=30, requires_body=true, enable=true
 # [海角(haijiao.js)]
-http-response ^https?:\/\/api2\.[^\/]+\/api\/ script-path=https://qx.750319.xyz/89996462/Quantumult-X/main/ghs/hjsq-noad.js,requires-body=true,timeout=30,tag=海角(haijiao.js)
+response if ${url} ~= /^https?:\/\/api2\.[^\/]+\/api\// then script("https://qx.750319.xyz/89996462/Quantumult-X/main/ghs/hjsq-noad.js?v=20261229") with tag="海角(haijiao.js)", timeout=30, requires_body=true, enable=true
 # [海角(haijiao.js)]
-http-request ^https:\/\/[^\/]*\..*\.cn\/\w+\/[a-z0-9]{32}\/[a-z0-9]{32}\.m3u8(\?.*)? script-path=https://qx.750319.xyz/89996462/Quantumult-X/main/ghs/hdsq.js,requires-body=false,timeout=30,tag=海角(haijiao.js)2
+request if ${url} ~= /^https:\/\/[^\/]*\..*\.cn\/\w+\/[a-z0-9]{32}\/[a-z0-9]{32}\.m3u8(\?.*)?/ then script("https://qx.750319.xyz/89996462/Quantumult-X/main/ghs/hdsq.js?v=20261229") with tag="海角(haijiao.js)2", timeout=30, requires_body=false, enable=true
 # [iTunes抓取]
-http-request ^https:\/\/buy\.itunes\.apple\.com\/verifyReceipt script-path=https://qx.750319.xyz/QX/main/js/qx-itunes.js,requires-body=true,timeout=30,tag=iTunes抓取
+request if ${url} ~= /^https:\/\/buy\.itunes\.apple\.com\/verifyReceipt/ then script("https://qx.750319.xyz/QX/main/js/qx-itunes.js?v=20261229") with tag="iTunes抓取", timeout=30, requires_body=true, enable=true
 # [52pojie抓取]
-http-request ^https:\/\/www\.52pojie\.cn\/home\.php\? script-path=https://qx.750319.xyz/QX/main/js/52pojie.js,requires-body=false,timeout=30,tag=52pojie抓取
+request if ${url} ~= /^https:\/\/www\.52pojie\.cn\/home\.php\?/ then script("https://qx.750319.xyz/QX/main/js/52pojie.js?v=20261229") with tag="52pojie抓取", timeout=30, requires_body=false, enable=true
 # [酷狗抓取]
-http-request https://(gateway|gatewayretry|gateway3).kugou.com/youth/v1/activity/get_month_vip_record.* script-path=https://qx.750319.xyz/QX/main/js/kugou_cookie.js,requires-body=true,timeout=30,tag=酷狗抓取
+request if ${url} ~= /https:\/\/(gateway|gatewayretry|gateway3).kugou.com\/youth\/v1\/activity\/get_month_vip_record.*/ then script("https://qx.750319.xyz/QX/main/js/kugou_cookie.js?v=20261229") with tag="酷狗抓取", timeout=30, requires_body=true, enable=true
 # ===== [随机时刻签到任务] 来源: snippet/random-gate-tasks.snippet =====
 cron "*/10 8-10 * * *" then script("https://qx.750319.xyz/QX/main/js/52pojie.js") with tag="吾爱破解签到", timeout=60, enable=true
 cron "*/10 8-10 * * *" then script("https://qx.750319.xyz/QX/main/js/kugou_vip.js") with tag="酷狗领取VIP", timeout=60, enable=true
