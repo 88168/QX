@@ -1,0 +1,350 @@
+# chen168 Loon 分流-direct 2026-12-29 由 chen168-all.lpx [Rule] 段拆出（原 gz/direct.list 转 Loon 格式）
+# 配置 [Remote Rule] 引用本文件 policy=DIRECT；行内不带策略。改 gz/direct.list 后须同步本文件。
+################################################################
+# 分流作用：修正某些被分流到外面的国内网站
+# 更新时间：2026.12.20
+# 策略选择：直连 direct
+#############################################
+# 香色闺阁视频
+DOMAIN-SUFFIX,750319.xyz
+DOMAIN-SUFFIX,player.yzzyssvip-36.com
+DOMAIN-SUFFIX,hongniuzyimage.com
+DOMAIN-SUFFIX,hongniuzy2.com
+DOMAIN-SUFFIX,bfvvs.com
+DOMAIN-SUFFIX,bfllvip.com
+DOMAIN-SUFFIX,ymuuy.com
+DOMAIN-SUFFIX,ffzyapi.com
+DOMAIN-SUFFIX,super.ffzy-online6.com
+DOMAIN-SUFFIX,vip.ffzy-play6.com
+DOMAIN-SUFFIX,vip.ffzy-play9.com
+DOMAIN-KEYWORD,feifei
+DOMAIN-KEYWORD,fengbao
+DOMAIN-KEYWORD,baofeng
+DOMAIN-KEYWORD,rrcdnbf
+DOMAIN-KEYWORD,ddbbffcdn
+DOMAIN-KEYWORD,bvvvv
+DOMAIN-KEYWORD,bfeng
+DOMAIN-KEYWORD,bfp2
+DOMAIN-KEYWORD,bfp
+DOMAIN-KEYWORD,ffzy-play
+DOMAIN-KEYWORD,ffzy-online
+DOMAIN-KEYWORD,ffzy-ting
+DOMAIN-KEYWORD,ffzy-bofang
+DOMAIN-KEYWORD,ffzyread
+DOMAIN-KEYWORD,lzfile
+DOMAIN-KEYWORD,ryplay
+DOMAIN-KEYWORD,lzdown
+DOMAIN-KEYWORD,dowlz
+DOMAIN-KEYWORD,lzidw
+DOMAIN-KEYWORD,lzdw
+DOMAIN-KEYWORD,lzdow
+DOMAIN-KEYWORD,lz8xiazai
+DOMAIN-KEYWORD,playback
+DOMAIN-KEYWORD,yyzy-play
+DOMAIN-KEYWORD,yzzy5-play
+DOMAIN-KEYWORD,yzzy32-play
+DOMAIN-KEYWORD,playback-speed
+DOMAIN-KEYWORD,lzp
+DOMAIN-KEYWORD,lz-cdn
+DOMAIN-KEYWORD,lzcdn
+DOMAIN-KEYWORD,cdnlz
+DOMAIN-KEYWORD,lzp2
+DOMAIN-KEYWORD,lzv
+DOMAIN-KEYWORD,lfthirtytwo
+DOMAIN-SUFFIX,yzzyimg.online
+DOMAIN-KEYWORD,play-cdn
+DOMAIN-SUFFIX,sunnafh.com
+DOMAIN-SUFFIX,3688baihuo.com
+DOMAIN-SUFFIX,xiquduoduo.com
+DOMAIN-SUFFIX,gcwduoduo.com
+DOMAIN-SUFFIX,zxzj.run
+DOMAIN-SUFFIX,zxzj.vip
+DOMAIN-SUFFIX,zxzjhd.com
+DOMAIN-KEYWORD,zxzj
+DOMAIN-SUFFIX,olelive.com
+DOMAIN-SUFFIX,80s.tv
+DOMAIN-SUFFIX,80s.tw
+DOMAIN-SUFFIX,rinhome.com
+DOMAIN-SUFFIX,xmflv.com
+DOMAIN-SUFFIX,77flv.cc
+DOMAIN-SUFFIX,playm3u8.cn
+DOMAIN-SUFFIX,jx.cn
+DOMAIN-SUFFIX,xymp4.cc
+DOMAIN-SUFFIX,yemu.xyz
+DOMAIN-SUFFIX,yparse.com
+DOMAIN-SUFFIX,mgtv.com
+DOMAIN-SUFFIX,hitv.com
+DOMAIN-SUFFIX,iqiyi.com
+DOMAIN-SUFFIX,iqiyipic.com
+DOMAIN-SUFFIX,youku.com
+DOMAIN-SUFFIX,ykimg.com
+DOMAIN-SUFFIX,qq.com
+DOMAIN-SUFFIX,gtimg.cn
+DOMAIN-SUFFIX,sogou.com
+DOMAIN-SUFFIX,cctv.com
+DOMAIN-SUFFIX,cntv.cn
+DOMAIN-SUFFIX,cctvpic.com
+DOMAIN-SUFFIX,douban.com
+DOMAIN-SUFFIX,doubanio.com
+DOMAIN-SUFFIX,360kan.com
+DOMAIN-SUFFIX,qhimg.com
+DOMAIN-SUFFIX,letvimg.com
+DOMAIN-SUFFIX,m1905.cn
+DOMAIN-SUFFIX,pplive.cn
+DOMAIN-SUFFIX,bilibili.com
+DOMAIN-SUFFIX,sohu.com
+DOMAIN-SUFFIX,pptv.com
+DOMAIN-SUFFIX,t33.cdn2020.com
+DOMAIN-SUFFIX,m.baidu.com
+DOMAIN-SUFFIX,img0.baidu.com
+DOMAIN-SUFFIX,www.qidian.com
+DOMAIN-SUFFIX,www.qdmm.com
+DOMAIN-SUFFIX,www.zongheng.com
+DOMAIN-SUFFIX,m.zongheng.com
+DOMAIN-SUFFIX,read.zongheng.com
+DOMAIN-SUFFIX,search.zongheng.com
+DOMAIN-SUFFIX,static.zongheng.com
+DOMAIN-SUFFIX,bookapi.zongheng.com
+DOMAIN-SUFFIX,api-bc.wtzw.com
+DOMAIN-SUFFIX,api-ks.wtzw.com
+DOMAIN-SUFFIX,www.cctv.com
+DOMAIN-SUFFIX,putian.750319.xyz
+DOMAIN-SUFFIX,miguvideo.com
+DOMAIN-SUFFIX,gslbmgsplive.miguvideo.com
+DOMAIN-SUFFIX,hlsliveali-cdn.ysp.cctv.cn
+DOMAIN-SUFFIX,hlslive-tx-cdn.ysp.cctv.cn
+DOMAIN-SUFFIX,live1.ptbtv.com
+DOMAIN-SUFFIX,live1-fuyun.fjtv.net
+DOMAIN-SUFFIX,live2-fuyun.fjtv.net
+DOMAIN-SUFFIX,ilive.fengshows.cn
+DOMAIN-SUFFIX,alimov2.a.kwimgs.com
+DOMAIN-SUFFIX,txmov2.a.kwimgs.com
+DOMAIN-SUFFIX,hlsal-ldvt.qing.mgtv.com
+DOMAIN-SUFFIX,ali-xwl.cztv.com
+DOMAIN-SUFFIX,tv.vtibet.cn
+DOMAIN-SUFFIX,qnhi-hls.gzstv.com
+DOMAIN-SUFFIX,chen168.750319.xyz
+DOMAIN-SUFFIX,pic.jshdwz.cn
+DOMAIN-SUFFIX,yd-lphu-hls.tjyyjk.cn
+DOMAIN-SUFFIX,tp2.jshdwz.cn
+DOMAIN-SUFFIX,2608.xbv2608.com
+DOMAIN-SUFFIX,ki.dadi260522.top
+# > 苹果推送服务
+DOMAIN-KEYWORD,push.apple.com
+# > 苹果时间同步
+DOMAIN,time.apple.com
+# > 苹果天气服务
+DOMAIN-KEYWORD,weather-edge.apple.com
+DOMAIN-KEYWORD,weather-adge.apple.com
+DOMAIN-SUFFIX,weather-data.apple.com
+DOMAIN-SUFFIX,weather-map.apple.com
+DOMAIN-SUFFIX,weather-analytics-events.apple.com
+# > 苹果内购服务
+DOMAIN-KEYWORD,buy.itunes.apple.com
+# > 苹果icloud
+DOMAIN-KEYWORD,icloud.com
+# > 苹果输入法相关服务
+DOMAIN-KEYWORD,api.smoot.apple.com
+DOMAIN-KEYWORD,api.smoot.apple.cn
+# > 苹果iMessage服务
+DOMAIN,init.ess.apple.com
+# > 苹果其他服务
+DOMAIN-KEYWORD,ssl.apple.com
+DOMAIN-KEYWORD,humb.apple.com
+DOMAIN,smp-device-content.apple.com
+DOMAIN-KEYWORD,api-adservices.apple.com
+DOMAIN-KEYWORD,ls.apple.com
+DOMAIN-KEYWORD,gsa.apple.com
+DOMAIN-KEYWORD,ess.apple.com
+# > 苹果app store
+DOMAIN,itunes.apple.com
+# talkatone
+DOMAIN,inner-active.mobi
+DOMAIN,mobilefuse.com
+DOMAIN,inmobi.com
+DOMAIN,crashlytics.com
+DOMAIN,talkatone.com
+DOMAIN,kochava.com
+DOMAIN,cohere.com
+DOMAIN,ip-api.com
+DOMAIN,agkn.com
+DOMAIN,tktn.at
+IP-CIDR,50.117.27.0/24
+IP-CIDR,69.46.75.0/24
+IP-CIDR,205.164.56.0/24
+IP-CIDR,63.251.124.0/24
+# > 国网脚本分流
+DOMAIN-KEYWORD,yuheng
+DOMAIN-KEYWORD,yqc-premium
+# > hotmail 邮箱分流
+DOMAIN-SUFFIX,microsoft.com
+DOMAIN,*.microsoftonline.com
+DOMAIN-SUFFIX,icloud.com
+DOMAIN-SUFFIX,hotmail.com
+DOMAIN-SUFFIX,mail.me.com
+DOMAIN-SUFFIX,live.com
+# 银行
+# 农业银行
+DOMAIN-KEYWORD,abchina
+# 中国银行
+DOMAIN-KEYWORD,boc
+# 建设银行
+DOMAIN-KEYWORD,ccb
+# 工商银行
+DOMAIN-KEYWORD,icbc
+# 兴业银行
+DOMAIN-KEYWORD,cib
+# 华夏银行
+DOMAIN-KEYWORD,hxb
+# 广发银行
+DOMAIN-KEYWORD,cgbchina
+# 浦发银行
+DOMAIN-KEYWORD,spdb
+DOMAIN,icbc.com.cn
+DOMAIN-SUFFIX,bscabank.com
+DOMAIN-SUFFIX,95599.cn
+DOMAIN-SUFFIX,abchina.com
+DOMAIN-SUFFIX,ccb.com
+DOMAIN-SUFFIX,cib.com.cn
+# > 新版抖音本地分流
+DOMAIN-SUFFIX,snssdk.com
+DOMAIN-SUFFIX,amemv.com
+# >支付宝
+DOMAIN,mgw.alipay.com
+# >阿里云盘
+DOMAIN-SUFFIX,vryunpan.cc
+# >小米刷步
+DOMAIN,bs.svv.ink
+# > QQ空间
+DOMAIN-KEYWORD,ctc.qzs.qzone.qq.com
+# > 萤石云
+DOMAIN-SUFFIX,ys7.com
+DOMAIN-SUFFIX,ezvizlife.com
+# > 路由器后台
+IP-CIDR,192.168.0.1/24
+# > 移动网关
+IP-CIDR,192.168.1.1/24
+IP-CIDR,192.168.2.1/24
+IP-CIDR,192.168.3.1/24
+IP-CIDR,192.168.5.1/24
+IP-CIDR,192.168.0.0/16
+IP-CIDR,10.0.0.0/8
+IP-CIDR,172.16.0.0/12
+IP-CIDR,127.0.0.0/8
+IP-CIDR,100.64.0.0/10
+IP-CIDR,224.0.0.0/4
+IP-CIDR6,fe80::/10
+# > 央视频
+DOMAIN-SUFFIX,ysp.cctv.cn
+DOMAIN,outlivecloud-cdn.ysp.cctv.cn
+# > 其他分流修正
+DOMAIN-SUFFIX,xteko.com
+DOMAIN-SUFFIX,93cdn.com
+DOMAIN-SUFFIX,xbv2608.com
+DOMAIN-SUFFIX,dfjj91.com
+DOMAIN,cdn.qd.je
+DOMAIN,cdn6.cc.cd
+DOMAIN-KEYWORD,ikuuu
+DOMAIN,ddgksf2013.top
+DOMAIN,sp1.baidu.com
+DOMAIN,receiptcheck.quantumult.app
+DOMAIN,msg2.mql5.com
+DOMAIN,gwt2.mql5.com
+DOMAIN,metatraderweb.app
+DOMAIN,comate.baidu.com
+DOMAIN,cookieodd.com
+DOMAIN,ios.cfw.guide
+DOMAIN,yfamilys.com
+DOMAIN,whatshub.top
+DOMAIN,helloapple.cn
+DOMAIN-SUFFIX,jzj9999.com
+DOMAIN-SUFFIX,evyccjk.cc
+DOMAIN,pwa1.yibzdjo.cc
+DOMAIN,hbbdylib.wepush.top
+DOMAIN,kms.cx
+DOMAIN,yg.one
+DOMAIN,web.freecloud.ltd
+DOMAIN,convertio.co
+DOMAIN,etempmail.com
+# USER-AGENT,*.750319.xyz,DIRECT  # host-wildcard转换残留,已有DOMAIN-SUFFIX同域规则,2026-12-28注释
+DOMAIN-SUFFIX,750319.xyz
+DOMAIN,havoc.app
+DOMAIN,kkb.9901158.xyz
+DOMAIN-SUFFIX,cloudflare.com
+DOMAIN,privacy.aiuys.com
+DOMAIN,cloudflare-cn.com
+DOMAIN-SUFFIX,run.claw.cloud
+DOMAIN,fastly.jsdelivr.net
+DOMAIN-SUFFIX,pages.dev
+DOMAIN-SUFFIX,serv00.net
+DOMAIN-SUFFIX,kuxingtianxia.ip-ddns.com
+DOMAIN,apis.bilin.eu.org
+DOMAIN,appstore.bilin.eu.org
+DOMAIN-SUFFIX,us.kg
+DOMAIN,assets.heimuer.tv
+DOMAIN,api.paoyun.eu.org
+DOMAIN,aktv.top
+DOMAIN,v2h.jdshipin.com
+DOMAIN,geolocation.onetrust.com
+DOMAIN-SUFFIX,cloudflareinsights.com
+DOMAIN-SUFFIX,chen168.us.kg
+DOMAIN,flynb.site
+DOMAIN,mirror.ghproxy.com
+DOMAIN,gsp64-ssl.ls.apple.com
+DOMAIN-SUFFIX,lacal
+DOMAIN,sub.danhu.ml
+DOMAIN-SUFFIX,javfc2.xyz
+DOMAIN-KEYWORD,anti-ad.net
+DOMAIN,login.microsoftonline.com
+DOMAIN,ad.12306.cn
+DOMAIN-SUFFIX,vod.ffzy-plays50.com
+DOMAIN,dig.bdurl.net
+# 中国移动 10086/cmcc
+DOMAIN-SUFFIX,10086.cn
+DOMAIN-SUFFIX,chinamobile.com
+DOMAIN-SUFFIX,chinamobileltd.com
+DOMAIN-SUFFIX,online-cmcc.cn
+DOMAIN-SUFFIX,online-cmcc.net
+DOMAIN-SUFFIX,cmcc-cs.cn
+DOMAIN-SUFFIX,cmccb2b.com
+DOMAIN-SUFFIX,cmcc
+DOMAIN-SUFFIX,139.com
+DOMAIN-SUFFIX,migu.cn
+# 香色源QX规则合并 2026-12-27 (3源修复v3+8源升级版拆分并入)
+DOMAIN-SUFFIX,idejian.com
+DOMAIN-SUFFIX,nw8.cc
+DOMAIN-SUFFIX,biduwenxue.com
+DOMAIN-SUFFIX,aliyuncs.com
+DOMAIN,apd-pcdnwxlogin.teg.tencent-cloud.net
+DOMAIN,btrace.qq.com
+DOMAIN,dldir1.qq.com
+DOMAIN,slife.xy-asia.com
+DOMAIN,soup.v.qq.com
+DOMAIN,vweixinf.tc.qq.com
+DOMAIN,weixin110.qq.com
+DOMAIN,wup.imtt.qq.com
+DOMAIN-SUFFIX,iot-tencent.com
+DOMAIN-SUFFIX,lbs.gtimg.com
+DOMAIN-SUFFIX,map.qq.com
+DOMAIN-SUFFIX,qlogo.cn
+DOMAIN-SUFFIX,qpic.cn
+DOMAIN-SUFFIX,servicewechat.com
+DOMAIN-SUFFIX,tenpay.com
+DOMAIN-SUFFIX,up-hl.3g.qq.com
+DOMAIN-SUFFIX,vweixinthumb.tc.qq.com
+DOMAIN-SUFFIX,wechat.com
+DOMAIN-SUFFIX,wechatlegal.net
+DOMAIN-SUFFIX,wechatos.net
+DOMAIN-SUFFIX,wechatpay.com
+DOMAIN-SUFFIX,weixin.com
+DOMAIN-SUFFIX,weixin.qq.com
+DOMAIN-SUFFIX,weixinbridge.com
+DOMAIN-SUFFIX,weixinsxy.com
+DOMAIN-SUFFIX,wx.gtimg.com
+DOMAIN-SUFFIX,wx.qq.com
+DOMAIN-SUFFIX,wxapp.tc.qq.com
+DOMAIN-SUFFIX,wxs.qq.com
+DOMAIN-SUFFIX,yun-hl.3g.qq.com
+USER-AGENT,MicroMessenger*
+USER-AGENT,WeChat*
+IP-ASN,132203,no-resolve
