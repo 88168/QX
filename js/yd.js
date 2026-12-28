@@ -6,6 +6,23 @@
  * 用法: [task_local] 每10分钟 8-10点 yd.js, tag=中国移动签到, enabled=true  (8点起两小时内随机, 改小时段改窗口)
  */
 (function () {
+  // Loon兼容层: Loon无QX的$prefs/$notify/$task, 映射到$persistentStore/$notification/$httpClient
+  if (typeof $prefs === "undefined" && typeof $persistentStore !== "undefined") {
+    globalThis.$prefs = { valueForKey: function(k){ return $persistentStore.read(k); }, setValueForKey: function(v,k){ return $persistentStore.write(v,k); } };
+  }
+  if (typeof $notify === "undefined" && typeof $notification !== "undefined") {
+    globalThis.$notify = function(t,sub,body){ $notification.post(t,sub||"",body||""); };
+  }
+  if (typeof $task === "undefined" && typeof $httpClient !== "undefined") {
+    globalThis.$task = { fetch: function(o){ return new Promise(function(resolve,reject){
+      var method = String(o.method||"GET").toLowerCase();
+      var fn = $httpClient[method] || $httpClient.get;
+      fn.call($httpClient, {url:o.url, headers:o.headers||{}, body:o.body}, function(err,resp,data){
+        if (err) reject(new Error(String(err)));
+        else resolve({statusCode:(resp&&(resp.status||resp.statusCode))||0, headers:(resp&&resp.headers)||{}, body:data||""});
+      });
+    }); } };
+  }
   var NAME = "中国移动签到";
   
   function main() {
