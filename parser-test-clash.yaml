@@ -1,0 +1,21 @@
+proxies:
+  - name: ParserTest-SS
+    type: ss
+    server: example.com
+    port: 8388
+    cipher: aes-128-gcm
+    password: test-password
+    udp: true
+  - name: ParserTest-VMess
+    type: vmess
+    server: example.com
+    port: 443
+    uuid: 52396e06-041a-4cc2-be5c-8525eb457809
+    alterId: 0
+    cipher: auto
+    tls: true
+    network: ws
+    ws-opts:
+      path: /websocket
+      headers:
+        Host: example.com
