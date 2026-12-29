@@ -1,4 +1,4 @@
-/***** 吉日查询 jiri.js v2（QX / Loon 双兼容，完整通书版，通知不带跳转） *****
+/***** 吉日查询 jiri.js v3（QX / Loon 双兼容，完整通书+莆田潮汐版，通知不带跳转） *****
 QX [task_local]
 0 6 * * * jiri.js, tag=吉日查询, enabled=true
 Loon [Script]
@@ -64,10 +64,21 @@ for(var h=0;h<12;h++){var li=((h-off6)%12+12)%12,shen=SHEN[li];
 // 今日宜穿:日干五行
 var WX=["木","火","土","金","水"],wx=WX[Math.floor((dayIdx%10)/2)];
 var COLOR={木:["黑、蓝(水生木)","绿、青(木)","白、银(金克木)"],火:["绿、青(木生火)","红、紫(火)","黑、蓝(水克火)"],土:["红、紫(火生土)","黄、棕(土)","绿、青(木克土)"],金:["黄、棕(土生金)","白、银(金)","红、紫(火克金)"],水:["白、银(金生水)","黑、蓝(水)","黄、棕(土克水)"]}[wx];
+// 今日潮汐(莆田沿海):8分潮调和近似(M2/S2/N2/K2/K1/O1/P1/Q1),常数按莆田近30天高低潮拟合校准,离线算
+var TIDE=[[28.9841042,2.479,16.9],[30,0.95,117],[28.4397295,0.452,4.7],[30.0821373,0.36,286.3],[15.0410686,0.326,129.5],[13.9430356,0.295,59.9],[14.9589314,0.117,118.7],[13.3986609,0.048,48.2]];
+function tideH(th){var v=3.929;for(var i=0;i<TIDE.length;i++)v+=TIDE[i][1]*Math.cos((TIDE[i][0]*(th-0.58)-TIDE[i][2])*Math.PI/180);return v}
+var tideBase=(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())-8*3600000-Date.UTC(2026,0,1))/3600000;
+var tideOut=[],prevH=tideH(tideBase-1/60),curH=tideH(tideBase);
+for(var tm=1;tm<1440;tm++){var nextH=tideH(tideBase+(tm+1)/60);
+ if((curH>prevH&&curH>=nextH)||(curH<prevH&&curH<=nextH)){
+  var hh=Math.floor(tm/60),mm=tm%60;
+  tideOut.push((curH>prevH?"高潮":"低潮")+(hh<10?"0":"")+hh+":"+(mm<10?"0":"")+mm+" "+curH.toFixed(1)+"m");}
+ prevH=curH;curH=nextH;}
+var tideLine="潮汐(莆田沿海近似):"+tideOut.join("  ");
 var week="日一二三四五六"[now.getDay()];
 var title="黄历 · 吉日查询";
 var sub=now.getFullYear()+"-"+(now.getMonth()+1)+"-"+now.getDate()+" 周"+week+" 农历"+(L.leap?"闰":"")+MN[L.month-1]+"月"+DN[L.day-1]+" "+yGZ+"年("+sx+") "+monGZ+"月 "+dayGZ+"日 · "+jian+"日";
-var body="宜:"+yj[0]+"\n忌:"+yj[1]+"\n吉神宜趋:"+js[0]+"\n凶煞宜忌:"+js[1]+"\n吉时:"+ji.join("、")+"\n宜穿(日干"+GAN[dayIdx%10]+wx+"):大吉"+COLOR[0]+" 次吉"+COLOR[1]+" 忌"+COLOR[2]+"\n— 每时必看 —\n"+hours.join("\n");
+var body="宜:"+yj[0]+"\n忌:"+yj[1]+"\n吉神宜趋:"+js[0]+"\n凶煞宜忌:"+js[1]+"\n吉时:"+ji.join("、")+"\n宜穿(日干"+GAN[dayIdx%10]+wx+"):大吉"+COLOR[0]+" 次吉"+COLOR[1]+" 忌"+COLOR[2]+"\n"+tideLine+"\n— 每时必看 —\n"+hours.join("\n");
 try{
  if(typeof $notification!=="undefined"&&$notification.post)$notification.post(title,sub,body);
  else if(typeof $notify!=="undefined")$notify(title,sub,body);
