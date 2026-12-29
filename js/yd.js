@@ -1,5 +1,7 @@
 /*
- * 中国移动签到 - 随机时刻版 (chen168, 2026-12-27)
+ * 中国移动签到 - 多账号随机时刻版 (chen168, 2026-12-29)
+ * 多账号: 抓取按手机号分开存(cmcc_sign_qx_v2), 换号登录App进签到页/冷启动即自动加号; 随机时刻到点逐个签+逐个回读通知
+ * 旧单账号数据自动迁移为第一个账号, 不用重抓
  * 任务每10分钟触发: 当天首次随机定0~120分钟内执行时刻, 到点执行一次, 不长等待
  * 重写抓取模式($request/$response存在): 不设门, 直接执行原脚本
  * 原版保留为 yd-original.js
@@ -294,7 +296,7 @@
         if (st.ckNotifyAt && now - Number(st.ckNotifyAt) < 15000) return;
         st.ckNotifyAt = now;
         cmccSave(st);
-        cmccNotify("CK 已获取", detail || "之后会自动签到，也可先手动运行任务「中国移动签到」");
+        var _reg=cmccRegistry(); cmccNotify("CK 已获取", (detail||"")+"（已存账号 "+_reg.order.length+" 个，换号登录再进签到页即可加号）");
     }
 
     function cmccSleep(ms) {
@@ -376,15 +378,82 @@
         return "";
     }
 
-    function cmccLoad() {
-        try { return JSON.parse($prefs.valueForKey(CMCC_STORE) || "{}") || {}; } catch (e) { return {}; }
+    // ===== 多账号存储 (chen168, 2026-12-29) =====
+    // 注册表 cmcc_sign_qx_v2: {accounts:{手机号:state}, order:[手机号...]}; 未知号码的抓取先存 _pending, 学到号码后并入该账号
+    var CMCC_STORE2 = "cmcc_sign_qx_v2";
+    var CMCC_CTX = { id: null };
+    function cmccRegistry() {
+        var reg = null;
+        try { reg = JSON.parse($prefs.valueForKey(CMCC_STORE2) || "null"); } catch (e) {}
+        if (!reg || typeof reg !== "object" || !reg.accounts) {
+            reg = { accounts: {}, order: [] };
+            var old = null;
+            try { old = JSON.parse($prefs.valueForKey(CMCC_STORE) || "null"); } catch (e) {}
+            if (old && Object.keys(old).length) {
+                var ph = cmccStatePhone(old);
+                var id = /^1\d{10}$/.test(ph) ? ph : "_pending";
+                reg.accounts[id] = old;
+                if (id !== "_pending") reg.order.push(id);
+            }
+            cmccRegistrySave(reg);
+        }
+        if (!Array.isArray(reg.order)) reg.order = Object.keys(reg.accounts).filter(function(k){return k!=="_pending";});
+        return reg;
     }
-
+    function cmccRegistrySave(reg) {
+        try { $prefs.setValueForKey(JSON.stringify(reg), CMCC_STORE2); } catch (e) {}
+    }
+    function cmccPhoneFromPatch(patch) {
+        if (!patch) return "";
+        if (patch.phone && /^1\d{10}$/.test(String(patch.phone))) return String(patch.phone);
+        if (patch.base && patch.base.userCheckId) {
+            var n = String(parseInt(String(patch.base.userCheckId), 16));
+            if (/^1\d{10}$/.test(n)) return n;
+        }
+        if (patch.tpl) {
+            try { var t = JSON.parse(patch.tpl); if (t && /^1\d{10}$/.test(String(t.tel||""))) return String(t.tel); } catch (e) {}
+        }
+        return "";
+    }
+    function cmccSetAccount(id) {
+        if (!id) return;
+        var reg = cmccRegistry();
+        if (id !== "_pending" && reg.accounts["_pending"]) {
+            var pend = reg.accounts["_pending"];
+            var cur = reg.accounts[id] || {};
+            // pending 只补缺, 不覆盖该账号已有凭证
+            Object.keys(pend).forEach(function(k){ if (cur[k] === undefined) cur[k] = pend[k]; });
+            reg.accounts[id] = cur;
+            delete reg.accounts["_pending"];
+        }
+        if (!reg.accounts[id]) reg.accounts[id] = {};
+        if (id !== "_pending" && reg.order.indexOf(id) < 0) reg.order.push(id);
+        CMCC_CTX.id = id;
+        cmccRegistrySave(reg);
+    }
+    function cmccLoad() {
+        var reg = cmccRegistry();
+        var id = CMCC_CTX.id;
+        if (!id) {
+            // 抓取未定账号时: 只有一个账号就归它, 否则先 pending 等学到号码
+            id = reg.order.length === 1 ? reg.order[0] : "_pending";
+            CMCC_CTX.id = id;
+        }
+        return reg.accounts[id] || {};
+    }
     function cmccSave(state) {
-        try { $prefs.setValueForKey(JSON.stringify(state), CMCC_STORE); } catch (e) {}
+        var reg = cmccRegistry();
+        var id = CMCC_CTX.id || "_pending";
+        var ph = cmccStatePhone(state);
+        if (id === "_pending" && /^1\d{10}$/.test(ph)) { cmccSetAccount(ph); reg = cmccRegistry(); id = ph; }
+        reg.accounts[id] = state;
+        if (id !== "_pending" && reg.order.indexOf(id) < 0) reg.order.push(id);
+        cmccRegistrySave(reg);
     }
 
     function cmccUpdate(patch) {
+        var ph = cmccPhoneFromPatch(patch);
+        if (ph) cmccSetAccount(ph);
         var st = cmccLoad();
         var keys = Object.keys(patch || {});
         for (var i = 0; i < keys.length; i++) {
@@ -841,8 +910,24 @@
         }
     }
 
+    async function cmccTaskAll() {
+        var reg = cmccRegistry();
+        var ids = reg.order.slice();
+        if (!ids.length) { CMCC_CTX.id = "_pending"; await cmccTask(); return; }
+        cmccLog("多账号共 " + ids.length + " 个，逐个签到");
+        for (var i = 0; i < ids.length; i++) {
+            CMCC_CTX.id = ids[i];
+            try { await cmccTask(); }
+            catch (err) {
+                var msg = cmccError(err);
+                cmccLog("账号 " + cmccMaskPhone(ids[i]) + " 失败：" + msg);
+                cmccNotify("签到失败", msg.slice(0, 160));
+            }
+            if (i < ids.length - 1) await cmccSleep(3000);
+        }
+    }
     if (typeof $request === "undefined" && typeof $response === "undefined") {
-        cmccTask().catch(function (err) {
+        cmccTaskAll().catch(function (err) {
             var msg = cmccError(err);
             cmccLog("任务失败：" + msg);
             if (/CK|登录|会话|sid|风控|模板|App/.test(msg)) {
