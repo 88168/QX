@@ -2,7 +2,7 @@
  * 中国移动签到 - 多账号双模式版 (chen168, 2026-12-29)
  * 多账号: 抓取按手机号分开存(cmcc_sign_qx_v2), 换号登录App进签到页/冷启动即自动加号; 随机时刻到点逐个签+逐个回读通知
  * 旧单账号数据自动迁移为第一个账号, 不用重抓
- * 双模式: 定时任务每10分钟触发随机延迟; 手动任务(argument=manual)立即签不等随机
+ * 双模式: 定时每10分钟随机延迟; 手动立即签(QX用#manual=1, Loon用script第二参数"manual", 窗口外点定时任务也立即签)
  * 重写抓取模式($request/$response存在): 不设门, 直接执行原脚本
  * 原版保留为 yd-original.js
  * 用法: [task_local] 每10分钟 8-10点 yd.js, tag=中国移动签到, enabled=true  (8点起两小时内随机, 改小时段改窗口)
@@ -913,7 +913,7 @@
     async function cmccTaskAll() {
         var reg = cmccRegistry();
         var ids = reg.order.slice();
-        if (!ids.length) { CMCC_CTX.id = "_pending"; await cmccTask(); return; }
+        if (!ids.length) { var _pend=reg.accounts["_pending"]||{}; if(!_pend.jwt&&!_pend.appToken&&!_pend.tpl){ cmccNotify("尚未获取账号","请打开中国移动 App → 我的 → 签到有礼, 进入签到页一次后自动获取"); return; } CMCC_CTX.id = "_pending"; CMCC_CTX.label="账号1"; await cmccTask(); return; }
         cmccLog("多账号共 " + ids.length + " 个，逐个签到");
         for (var i = 0; i < ids.length; i++) {
             CMCC_CTX.id = ids[i]; CMCC_CTX.label = "账号"+(i+1)+"（"+cmccMaskPhone(ids[i])+"）";
@@ -947,7 +947,11 @@
   // 未到时刻静默跳过, 到点(或过点补跑)执行一次, 当天其余触发跳过. 不长等待, 不怕被后台杀.
   if (typeof $request !== "undefined" || typeof $response !== "undefined") { main(); return; }
   var _arg=""; try{ _arg=typeof $argument==="string"?$argument:JSON.stringify($argument||""); }catch(e){}
-  if (/manual|手动|now/i.test(_arg)) { console.log(NAME+" 手动模式, 立即签到"); main(); return; }
+  try{ if(typeof $environment!=="undefined"&&$environment){ _arg+=" "+JSON.stringify($environment.variables||"")+" "+String($environment.sourcePath||""); } }catch(e){}
+  try{ if(typeof $script!=="undefined"&&$script&&$script.name) _arg+=" "+$script.name; }catch(e){}
+  var _hour=new Date().getHours();
+  var _manual=/manual|手动|now/i.test(_arg) || _hour<8 || _hour>=11;
+  if (_manual) { console.log(NAME+" 手动模式, 立即签到"); try{ if(typeof $notify!=="undefined") $notify(NAME,"手动签到","开始签到, 请稍等结果通知"); }catch(e){} main(); return; }
   var KEY = "chen168_gate_yd";
   function pad(n){return (n<10?"0":"")+n;}
   function todayStr(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
