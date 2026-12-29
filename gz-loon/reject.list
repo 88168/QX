@@ -1,4 +1,4 @@
-# chen168 Loon 分流-reject 2026-12-29 由 chen168-all.lpx [Rule] 段拆出（原 gz/reject.list 转 Loon 格式）
+# chen168 Loon 分流-reject 2026-12-29 重整同步 gz/reject.list
 # 配置 [Remote Rule] 引用本文件 policy=REJECT；行内不带策略。改 gz/reject.list 后须同步本文件。
 ################################################################
 # 分流作用：去广告，修正某些自用分流
@@ -20,13 +20,6 @@ DOMAIN,www.google-analytics.com
 DOMAIN-SUFFIX,google-analytics.com
 # > 农行代理检测
 DOMAIN,msmp.abchina.com.cn
-DOMAIN-SUFFIX,ads.google.com
-DOMAIN-SUFFIX,googlesyndication.com
-DOMAIN-SUFFIX,adservice.google.com
-DOMAIN-SUFFIX,doubleclick.net
-DOMAIN-SUFFIX,baidustatic.com
-DOMAIN-SUFFIX,bdstatic.com
-DOMAIN-SUFFIX,union.baidu.com
 # > talkatone
 DOMAIN,ads.inmobi.com
 DOMAIN,tappx.com
@@ -582,7 +575,7 @@ DOMAIN-SUFFIX,tralog.ganji.com
 # > 光大银行 阳光惠生活
 DOMAIN-KEYWORD,talk.bz.getui.com
 # > 高德地图
-# host, restapi.amap.com, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
+#host, restapi.amap.com, reject
 DOMAIN-SUFFIX,adiu.amap.com
 DOMAIN,aboard.apilocate.amap.com
 DOMAIN,apiinit.amap.com
@@ -746,7 +739,7 @@ DOMAIN-SUFFIX,jd.c-ptsp.com.cn
 # 屏蔽DNS
 DOMAIN,dns.jd.com
 IP-CIDR,101.124.19.122/32
-IP-CIDR6,2402:db40:5100:1011::5/128
+IP6-CIDR,2402:db40:5100:1011::5/128
 # > 建行生活
 # 内置饿了么外卖弹窗
 DOMAIN,o2o-ad-log-gateway.alibaba.com
@@ -772,7 +765,7 @@ DOMAIN-SUFFIX,bdlm.120askimages.com
 DOMAIN-SUFFIX,ehd.baike.com
 DOMAIN-SUFFIX,hdad.baike.com
 # > 快手
-# host, js-ad.a.yximgs.com, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
+#host, js-ad.a.yximgs.com, reject
 DOMAIN-SUFFIX,e.kuaishou.com
 DOMAIN-SUFFIX,cm.downloader.commercial.kuaishou.com
 DOMAIN-SUFFIX,cm.ad.gifshow.com
@@ -1059,15 +1052,15 @@ DOMAIN-SUFFIX,static.g.pptv.com
 DOMAIN-KEYWORD,log-api.pangolin-sdk-toutiao-b.com
 DOMAIN-KEYWORD,log-api.pangolin-sdk-toutiao.com
 DOMAIN-KEYWORD,api-access.pangolin-sdk-toutiao.com
-# host-keyword, snssdk.com, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
-# host-keyword, mssdk.bytedance.com, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
-# host-keyword, api.ribaoapi.com, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
-# host-keyword, apps.bytesfield.com, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
-# host-keyword, bytesmanager.com, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
-# host-keyword, mssdk-bu.bytedance.com, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
-# host-keyword, 365yg.com, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
-# host-keyword, ppx.byteimg.com, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
-# host-keyword, i.snssdk.com, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
+#host-keyword, snssdk.com, reject
+#host-keyword, mssdk.bytedance.com, reject
+#host-keyword, api.ribaoapi.com, reject
+#host-keyword, apps.bytesfield.com, reject
+#host-keyword, bytesmanager.com, reject
+#host-keyword, mssdk-bu.bytedance.com, reject
+#host-keyword, 365yg.com, reject
+#host-keyword, ppx.byteimg.com, reject
+#host-keyword, i.snssdk.com, reject
 # > QQ音乐
 DOMAIN,adstats.tencentmusic.com
 DOMAIN,ad.tencentmusic.com
@@ -1111,7 +1104,7 @@ DOMAIN,mobads-pre-config.cdn.bcebos.com
 DOMAIN,pgdt.ugdtimg.com
 # > 汽车之家
 DOMAIN-KEYWORD,adm3.autoimg.cn
-# host-keyword, audid-api.taobao.com, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
+#host-keyword, audid-api.taobao.com, reject
 DOMAIN-KEYWORD,collectionpv.che168.com
 DOMAIN-KEYWORD,adproxy.autohome.com
 DOMAIN-KEYWORD,applogapi.autohome.com
@@ -1186,7 +1179,7 @@ DOMAIN-SUFFIX,ad.mail.sohu.com
 DOMAIN-SUFFIX,3rd.t.sohu.com
 DOMAIN-SUFFIX,888.tv.sohu.com
 # > 搜狗
-# host, indivi-cdn.shouji.sogou.com, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
+#host, indivi-cdn.shouji.sogou.com, reject
 DOMAIN-SUFFIX,epro.sogou.com
 DOMAIN-SUFFIX,golden1.sogou.com
 DOMAIN-SUFFIX,inte.sogou.com
@@ -1265,7 +1258,7 @@ DOMAIN-SUFFIX,png.lu.sogoucdn.com
 DOMAIN-SUFFIX,inte.theta.sogoucdn.com
 DOMAIN-SUFFIX,dl.wan.sogoucdn.com
 # > 搜狗输入法
-# host-keyword, business-cdn.shouji.sogou.com, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
+#host-keyword, business-cdn.shouji.sogou.com, reject
 DOMAIN-SUFFIX,push-service-ios.sginput.qq.com
 # > 收钱吧
 # 买单小程序去广告
@@ -1498,7 +1491,7 @@ DOMAIN-SUFFIX,dispatcher.upmc.uc.cn
 DOMAIN-SUFFIX,hcadv.video.ums.uc.cn
 DOMAIN-SUFFIX,lobmuc.cn
 DOMAIN-SUFFIX,open-uc.cn
-# host-suffix, t.uc.cn, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
+#host-suffix, t.uc.cn, reject
 DOMAIN-SUFFIX,wmedia-track.uc.cn
 DOMAIN,gecko-pangle-lf.snssdk.com
 DOMAIN,mercury-sdk.snssdk.com
@@ -1919,15 +1912,8 @@ DOMAIN-SUFFIX,adx-open-service.youku.com
 DOMAIN-SUFFIX,rhdc-acs.youku.com
 # host-suffix, cad.youku.com, reject
 # host-suffix, sjarvis.taobao.com, reject
-DOMAIN,httpdns.alicdn.com
-DOMAIN,adsmind.ugdtimg.com
-DOMAIN,amdc.m.youku.com
-DOMAIN,apiv4-iyes.youku.com
 # DOMAIN, iyes.youku.com, reject
 # DOMAIN, mc.atm.youku.com, reject
-DOMAIN,yk-ssp.ad.youku.com
-DOMAIN,ykad-data.youku.com
-DOMAIN,ad.mobile.youku.com
 DOMAIN-SUFFIX,ad.api.3g.tudou.com
 # host-suffix, actives.youku.com, reject
 # host-suffix, store.tv.api.3g.youku.com, reject
@@ -2020,7 +2006,7 @@ DOMAIN,sugar.zhihu.com
 DOMAIN,crash2.zhihu.com
 DOMAIN,118.89.204.198
 IP-CIDR,118.89.204.198/32
-IP-CIDR6,2402:4e00:1200:ed00:0:9089:6dac:96b6/128
+IP6-CIDR,2402:4e00:1200:ed00:0:9089:6dac:96b6/128
 # > 中关村
 DOMAIN-SUFFIX,apppv.zol.com.cn
 DOMAIN-SUFFIX,cpro.zol.com.cn
@@ -2052,12 +2038,12 @@ DOMAIN,adshows.21cn.com
 IP-CIDR,122.229.8.47/32
 IP-CIDR,122.229.29.89/32
 # > 中信银行
-# host-suffix, sis.jpush.io, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
-# host-suffix, s.jpush.cn, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
-# host-suffix, jpush.cn, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
-# host-suffix, im64.jpush.cn, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
-# host-suffix, im.jpush.cn, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
-# host-suffix, jpush.html5.qq.com, reject  # 原分号注释行,Loon只认#注释,2026-12-28修复
+#host-suffix, sis.jpush.io, reject
+#host-suffix, s.jpush.cn, reject
+#host-suffix, jpush.cn, reject
+#host-suffix, im64.jpush.cn, reject
+#host-suffix, im.jpush.cn, reject
+#host-suffix, jpush.html5.qq.com, reject
 # > 中华万年历
 DOMAIN-KEYWORD,lkme.cc
 DOMAIN-KEYWORD,api.freed.so
@@ -2135,3 +2121,8 @@ DOMAIN-SUFFIX,byteadverts.com
 DOMAIN-SUFFIX,adssdk.com
 DOMAIN-SUFFIX,tobidad.com
 DOMAIN-SUFFIX,tobidad.cn
+# 2026-12-29 重整挪入
+DOMAIN,geolocation.onetrust.com
+DOMAIN,ad.12306.cn
+DOMAIN,a.clarity.ms
+DOMAIN-SUFFIX,cloudflareinsights.com

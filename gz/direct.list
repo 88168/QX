@@ -157,21 +157,12 @@ host, init.ess.apple.com, direct
 host-keyword,ssl.apple.com,direct
 host-keyword,humb.apple.com,direct
 host,smp-device-content.apple.com,direct
-host-keyword,api-adservices.apple.com,direct
 host-keyword,ls.apple.com,direct
 host-keyword,gsa.apple.com,direct
 host-keyword,ess.apple.com,direct
 # > 苹果app store
 host,itunes.apple.com,direct
 # talkatone
-host,inner-active.mobi,direct
-host,mobilefuse.com,direct
-host,inmobi.com,direct
-host,crashlytics.com,direct
-host,talkatone.com,direct
-host,kochava.com,direct
-host,cohere.com,direct
-host,ip-api.com,direct
 host,agkn.com,direct
 host,tktn.at,direct
 ip-cidr,50.117.27.0/24,direct
@@ -282,50 +273,24 @@ host, gwt2.mql5.com, direct
 host, metatraderweb.app, direct
 host, comate.baidu.com, direct
 host, cookieodd.com, direct
-host, ios.cfw.guide, direct
-host, yfamilys.com, direct
-host, whatshub.top, direct
-host, helloapple.cn, direct
 host-wildcard,*.jzj9999.com,direct
 host-wildcard,*.evyccjk.cc,direct
 host,pwa1.yibzdjo.cc,direct
 host,hbbdylib.wepush.top,direct
-host,kms.cx,direct
 host,yg.one,direct
-host,web.freecloud.ltd,direct
-host,convertio.co,direct
-host,etempmail.com,direct
 user-agent,*.750319.xyz,direct
 host-wildcard,*.750319.xyz,direct
-host,havoc.app,direct
 host,kkb.9901158.xyz,direct
-host-wildcard,*.cloudflare.com,direct
 host,privacy.aiuys.com,direct
 host,cloudflare-cn.com,direct
 host-wildcard, *.run.claw.cloud,direct
-host,fastly.jsdelivr.net,direct
-host-wildcard,*.pages.dev,direct
-host-wildcard,*.serv00.net,direct
 host-wildcard,*.kuxingtianxia.ip-ddns.com,direct
-host, apis.bilin.eu.org,direct
-host,appstore.bilin.eu.org,direct
-host-wildcard,*.us.kg,direct
 host,assets.heimuer.tv,direct
-host,api.paoyun.eu.org,direct
-host,aktv.top,direct
 host,v2h.jdshipin.com,direct
-host,geolocation.onetrust.com,direct
-host-wildcard,*.cloudflareinsights.com,direct
 host-wildcard,*.chen168.us.kg,direct
-host,flynb.site,direct
-host,mirror.ghproxy.com,direct
 host,gsp64-ssl.ls.apple.com,direct
 host-suffix,lacal,direct
-host,sub.danhu.ml,direct
-host-suffix,javfc2.xyz,direct
-host-keyword, anti-ad.net, direct
 host,login.microsoftonline.com,direct
-host,ad.12306.cn,direct
 
 
 
@@ -396,3 +361,9 @@ host-suffix,yun-hl.3g.qq.com,direct
 user-agent,MicroMessenger*,direct
 user-agent,WeChat*,direct
 ip-asn,132203,direct
+
+# 2026-12-29 重整挪入
+ip-cidr,39.135.55.105/32,direct
+HOST-SUFFIX,易付通.cn,direct
+HOST-SUFFIX,bing.com,direct
+HOST-SUFFIX,xbox.com,direct

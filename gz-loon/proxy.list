@@ -1,4 +1,4 @@
-# chen168 Loon 分流-proxy 2026-12-29 由 chen168-all.lpx [Rule] 段拆出（原 gz/proxy.list 转 Loon 格式）
+# chen168 Loon 分流-proxy 2026-12-29 重整同步 gz/proxy.list
 # 配置 [Remote Rule] 引用本文件 policy=🚀 策略选择；行内不带策略。改 gz/proxy.list 后须同步本文件。
 ################################################################
 # 分流作用：修正某些网站需要代理才能打开
@@ -37,13 +37,11 @@ DOMAIN-SUFFIX,www.yaoluku.com
 DOMAIN-SUFFIX,www.langrenxiaoshuo.com
 DOMAIN-SUFFIX,www.qdsf.net
 DOMAIN-SUFFIX,www.fxshu.org
-DOMAIN-SUFFIX,www.dfjj91.com
 DOMAIN-SUFFIX,huashijie.tv
 DOMAIN-SUFFIX,hatch.metaaivm.com
 IP-CIDR,173.208.212.130/32
 IP-CIDR,38.75.136.137/32
 IP-CIDR,74.91.26.218/32
-IP-CIDR,39.135.55.105/32
 DOMAIN-SUFFIX,api.yzzy-api.com
 DOMAIN-SUFFIX,api.yzzyapi.com
 # > talkatone
@@ -78,7 +76,6 @@ DOMAIN,testflight.apple.com
 DOMAIN,beta.apple.com
 DOMAIN-KEYWORD,testflight
 # > fileball
-DOMAIN,aliyun.example.com
 # > Google Voice
 DOMAIN,voice.telephony.goog
 # > Pornhub
@@ -164,10 +161,8 @@ DOMAIN-SUFFIX,m1.mudvod.tv
 DOMAIN-SUFFIX,api.mudvod.tv
 DOMAIN-SUFFIX,plausible.io
 DOMAIN-SUFFIX,newpppp.com
-DOMAIN-SUFFIX,mudvod.tv
 DOMAIN-SUFFIX,biggggg.com
 DOMAIN-SUFFIX,telghub.com
-DOMAIN-SUFFIX,nivod.tv
 DOMAIN-SUFFIX,m1.nivod.tv
 DOMAIN-SUFFIX,xunlangbot.com
 # > YouTube
@@ -239,9 +234,6 @@ DOMAIN-SUFFIX,chromeexperiments.com
 DOMAIN-SUFFIX,heroku.com
 DOMAIN-SUFFIX,pubnub.com
 # > Others
-DOMAIN-SUFFIX,xn--bnq297cix3a.cn
-DOMAIN-SUFFIX,bing.com
-DOMAIN-SUFFIX,xbox.com
 DOMAIN-KEYWORD,bing
 DOMAIN-KEYWORD,internetexplorer
 DOMAIN-KEYWORD,joinms
@@ -273,7 +265,6 @@ DOMAIN,whos.tv
 DOMAIN,content.finteza.com
 DOMAIN-SUFFIX,mql5.com
 DOMAIN,creative.xlivrdr.com
-DOMAIN,a.clarity.ms
 DOMAIN,www.sex.com
 DOMAIN,vin.dynalias.com
 DOMAIN,tv.iill.top
@@ -282,13 +273,11 @@ DOMAIN-SUFFIX,x.com
 DOMAIN,yckceo.com
 DOMAIN,sub-store.vercel.app
 DOMAIN-SUFFIX,is.gd
-DOMAIN,amemv.com
 DOMAIN-SUFFIX,tradingview.com
 DOMAIN-SUFFIX,workers.dev
 DOMAIN-SUFFIX,pages.dev
-# USER-AGENT,*.workers.dev,PROXY  # host-wildcard转换残留,已有DOMAIN-SUFFIX同域规则,2026-12-28注释
+USER-AGENT,*.workers.dev
 DOMAIN-SUFFIX,tianxiakuxing.workers.dev
-# USER-AGENT,*.pages.dev,PROXY  # host-wildcard转换残留,已有DOMAIN-SUFFIX同域规则,2026-12-28注释
 DOMAIN,am-3bp.pages.dev
 DOMAIN,kuxingge.serv00.net
 DOMAIN-SUFFIX,chen168.ggff.net
@@ -304,7 +293,7 @@ DOMAIN,haijiao.com
 DOMAIN,hutool.ml
 DOMAIN,bit.ly
 DOMAIN,surge.ga
-DOMAIN-KEYWORD,sspanel.link
+DOMAIN-SUFFIX,sspanel.link*
 DOMAIN,yfamily.vercel.app
 DOMAIN,freewechat.com
 DOMAIN,yazhouse8.com
@@ -319,11 +308,12 @@ DOMAIN-SUFFIX,madou.club
 DOMAIN-SUFFIX,fpxsx.com
 DOMAIN-SUFFIX,langrenxiaoshuo.com
 DOMAIN-SUFFIX,crxs.me
-# GitHub raw 明确走代理 2026-12-28 (来源: gz/proxy.list)
+# GitHub raw 明确走代理 2026-12-28 (用户指出缺 host-suffix 条目)
 DOMAIN-SUFFIX,raw.githubusercontent.com
-# GitHub 明确走代理 2026-12-28 (来源: gz/proxy.list)
+# GitHub 明确走代理 2026-12-28
 DOMAIN-SUFFIX,github.com
 DOMAIN-SUFFIX,api.github.com
+# Telegram分流 blackmatrix7 Telegram.list 合并 2026-12-28
 DOMAIN,api.imem.app
 DOMAIN,api.swiftgram.app
 DOMAIN-SUFFIX,cdn-telegram.org
@@ -336,18 +326,46 @@ DOMAIN-SUFFIX,quiz.directory
 DOMAIN-SUFFIX,stel.com
 DOMAIN-SUFFIX,telegram-cdn.org
 DOMAIN-SUFFIX,usercontent.dev
-IP-ASN,211157,no-resolve
-IP-ASN,44907,no-resolve
-IP-ASN,59930,no-resolve
-IP-ASN,62014,no-resolve
-IP-ASN,62041,no-resolve
-IP-CIDR,109.239.140.0/24,no-resolve
-IP-CIDR,139.59.210.98/32,no-resolve
-IP-CIDR,149.154.160.0/20,no-resolve
-IP-CIDR,196.55.216.167/32,no-resolve
-IP-CIDR,5.28.192.0/18,no-resolve
-IP-CIDR,91.108.0.0/16,no-resolve
-IP-CIDR6,2001:67c:4e8::/48,no-resolve
-IP-CIDR6,2001:b28:f23c::/47,no-resolve
-IP-CIDR6,2001:b28:f23f::/48,no-resolve
-IP-CIDR6,2a0a:f280::/29,no-resolve
+IP-CIDR,109.239.140.0/24
+IP-CIDR,139.59.210.98/32
+IP-CIDR,149.154.160.0/20
+IP-CIDR,196.55.216.167/32
+IP-CIDR,5.28.192.0/18
+IP-CIDR,91.108.0.0/16
+IP6-CIDR,2001:67c:4e8::/48
+IP6-CIDR,2001:b28:f23c::/47
+IP6-CIDR,2001:b28:f23f::/48
+IP6-CIDR,2a0a:f280::/29
+IP-ASN,211157
+IP-ASN,44907
+IP-ASN,59930
+IP-ASN,62014
+IP-ASN,62041
+# TestFlight分流 blackmatrix7 TestFlight.list 2026-12-28 核对: 3条已在上方proxy段, 不重复添加
+# 2026-12-29 重整挪入
+DOMAIN,inmobi.com
+DOMAIN,talkatone.com
+DOMAIN,kochava.com
+DOMAIN,cohere.com
+DOMAIN,ip-api.com
+DOMAIN,ios.cfw.guide
+DOMAIN,yfamilys.com
+DOMAIN,whatshub.top
+DOMAIN,helloapple.cn
+DOMAIN,kms.cx
+DOMAIN,web.freecloud.ltd
+DOMAIN,convertio.co
+DOMAIN,etempmail.com
+DOMAIN,havoc.app
+DOMAIN,fastly.jsdelivr.net
+DOMAIN-SUFFIX,serv00.net
+DOMAIN,apis.bilin.eu.org
+DOMAIN,appstore.bilin.eu.org
+DOMAIN-SUFFIX,us.kg
+DOMAIN,api.paoyun.eu.org
+DOMAIN,aktv.top
+DOMAIN,flynb.site
+DOMAIN,mirror.ghproxy.com
+DOMAIN,sub.danhu.ml
+DOMAIN-SUFFIX,javfc2.xyz
+DOMAIN-KEYWORD,anti-ad.net

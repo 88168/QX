@@ -38,13 +38,11 @@ host-suffix, www.yaoluku.com, proxy
 host-suffix, www.langrenxiaoshuo.com, proxy
 host-suffix, www.qdsf.net, proxy
 host-suffix, www.fxshu.org, proxy
-host-suffix, www.dfjj91.com, proxy
 host-suffix, huashijie.tv, proxy
 host-suffix, hatch.metaaivm.com, proxy
 ip-cidr, 173.208.212.130/32, proxy
 ip-cidr, 38.75.136.137/32, proxy
 ip-cidr, 74.91.26.218/32, proxy
-ip-cidr, 39.135.55.105/32, proxy
 host-suffix, api.yzzy-api.com, proxy
 host-suffix, api.yzzyapi.com, proxy
 
@@ -83,7 +81,6 @@ host, porntube.cool, proxy
  host-keyword,testflight,proxy
  
  # > fileball  
- host,aliyun.example.com,proxy
 
 # > Google Voice
 HOST,voice.telephony.goog,proxy
@@ -256,9 +253,6 @@ HOST-SUFFIX,pubnub.com,proxy
 
 # > Others
 
-HOST-SUFFIX,易付通.cn,proxy
-HOST-SUFFIX,bing.com,proxy
-HOST-SUFFIX,xbox.com,proxy
 HOST-KEYWORD,bing,proxy
 HOST-KEYWORD,internetexplorer,proxy
 HOST-KEYWORD,joinms,proxy
@@ -294,7 +288,6 @@ host, whos.tv, proxy
 host, content.finteza.com, proxy
 host-wildcard, *.mql5.com, proxy
 host, creative.xlivrdr.com, proxy
-host, a.clarity.ms, proxy
 host, www.sex.com, proxy
 host, vin.dynalias.com, proxy
 host, tv.iill.top, proxy
@@ -303,13 +296,11 @@ host-suffix, x.com, proxy
 host, yckceo.com, proxy
 HOST,sub-store.vercel.app,proxy
 HOST-SUFFIX,is.gd,proxy
-host, amemv.com, proxy
 HOST-SUFFIX,tradingview.com,proxy
 HOST-SUFFIX,workers.dev, proxy
 HOST-SUFFIX,pages.dev, proxy
 USER-AGENT,*.workers.dev, proxy
 host-wildcard, *.tianxiakuxing.workers.dev, proxy
-USER-AGENT, *.pages.dev, proxy
 host, am-3bp.pages.dev, proxy
 host, kuxingge.serv00.net, proxy
 host-wildcard, *.chen168.ggff.net, proxy
@@ -378,3 +369,31 @@ ip-asn,59930,proxy
 ip-asn,62014,proxy
 ip-asn,62041,proxy
 # TestFlight分流 blackmatrix7 TestFlight.list 2026-12-28 核对: 3条已在上方proxy段, 不重复添加
+
+# 2026-12-29 重整挪入
+host,inmobi.com,proxy
+host,talkatone.com,proxy
+host,kochava.com,proxy
+host,cohere.com,proxy
+host,ip-api.com,proxy
+host,ios.cfw.guide,proxy
+host,yfamilys.com,proxy
+host,whatshub.top,proxy
+host,helloapple.cn,proxy
+host,kms.cx,proxy
+host,web.freecloud.ltd,proxy
+host,convertio.co,proxy
+host,etempmail.com,proxy
+host,havoc.app,proxy
+host,fastly.jsdelivr.net,proxy
+host-wildcard,*.serv00.net,proxy
+host,apis.bilin.eu.org,proxy
+host,appstore.bilin.eu.org,proxy
+host-wildcard,*.us.kg,proxy
+host,api.paoyun.eu.org,proxy
+host,aktv.top,proxy
+host,flynb.site,proxy
+host,mirror.ghproxy.com,proxy
+host,sub.danhu.ml,proxy
+host-suffix,javfc2.xyz,proxy
+host-keyword,anti-ad.net,proxy

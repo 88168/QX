@@ -2338,3 +2338,9 @@ host-suffix, byteadverts.com, reject
 host-suffix, adssdk.com, reject
 host-suffix, tobidad.com, reject
 host-suffix, tobidad.cn, reject
+
+# 2026-12-29 重整挪入
+host,geolocation.onetrust.com,reject
+host,ad.12306.cn,reject
+host,a.clarity.ms,reject
+host-suffix,cloudflareinsights.com,reject
