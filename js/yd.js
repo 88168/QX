@@ -1,8 +1,8 @@
 /*
- * 中国移动签到 - 多账号随机时刻版 (chen168, 2026-12-29)
+ * 中国移动签到 - 多账号双模式版 (chen168, 2026-12-29)
  * 多账号: 抓取按手机号分开存(cmcc_sign_qx_v2), 换号登录App进签到页/冷启动即自动加号; 随机时刻到点逐个签+逐个回读通知
  * 旧单账号数据自动迁移为第一个账号, 不用重抓
- * 任务每10分钟触发: 当天首次随机定0~120分钟内执行时刻, 到点执行一次, 不长等待
+ * 双模式: 定时任务每10分钟触发随机延迟; 手动任务(argument=manual)立即签不等随机
  * 重写抓取模式($request/$response存在): 不设门, 直接执行原脚本
  * 原版保留为 yd-original.js
  * 用法: [task_local] 每10分钟 8-10点 yd.js, tag=中国移动签到, enabled=true  (8点起两小时内随机, 改小时段改窗口)
@@ -855,7 +855,7 @@
         var acc = data.userinfo && data.userinfo.accumulateTimes != null ? data.userinfo.accumulateTimes : "?";
         var lines = [];
         if (signed) {
-            lines.push("今日已签到（累计 " + acc + " 天）");
+            lines.push((CMCC_CTX.label||"")+"今日已签到（累计 " + acc + " 天）");
         } else {
             var mark = await cmccMarkApi(st, session, "mark31/domark", { date: today });
             var mcode = mark && mark.code;
@@ -872,10 +872,10 @@
                 data.taskAwardChance = mark.data.taskAwardChance;
             }
             if (mstatus === "HAVE_MARKED") {
-                lines.push("今日已签到（累计 " + acc + " 天）");
+                lines.push((CMCC_CTX.label||"")+"今日已签到（累计 " + acc + " 天）");
             } else {
                 var prize = mark.data && mark.data.markPrize && mark.data.markPrize.name ? mark.data.markPrize.name : "";
-                lines.push("签到成功（累计 " + acc + " 天）" + (prize ? "，获得：" + prize : ""));
+                lines.push((CMCC_CTX.label||"")+"签到成功（累计 " + acc + " 天）" + (prize ? "，获得：" + prize : ""));
             }
         }
         var chances = Array.isArray(data.taskAwardChance) ? data.taskAwardChance : [];
@@ -916,12 +916,12 @@
         if (!ids.length) { CMCC_CTX.id = "_pending"; await cmccTask(); return; }
         cmccLog("多账号共 " + ids.length + " 个，逐个签到");
         for (var i = 0; i < ids.length; i++) {
-            CMCC_CTX.id = ids[i];
+            CMCC_CTX.id = ids[i]; CMCC_CTX.label = "账号"+(i+1)+"（"+cmccMaskPhone(ids[i])+"）";
             try { await cmccTask(); }
             catch (err) {
                 var msg = cmccError(err);
                 cmccLog("账号 " + cmccMaskPhone(ids[i]) + " 失败：" + msg);
-                cmccNotify("签到失败", msg.slice(0, 160));
+                cmccNotify((CMCC_CTX.label||"")+"签到失败", msg.slice(0, 160));
             }
             if (i < ids.length - 1) await cmccSleep(3000);
         }
@@ -946,6 +946,8 @@
   // 任务每10分钟触发一次: 当天首次触发随机定一个0~120分钟内的执行时刻并通知,
   // 未到时刻静默跳过, 到点(或过点补跑)执行一次, 当天其余触发跳过. 不长等待, 不怕被后台杀.
   if (typeof $request !== "undefined" || typeof $response !== "undefined") { main(); return; }
+  var _arg=""; try{ _arg=typeof $argument==="string"?$argument:JSON.stringify($argument||""); }catch(e){}
+  if (/manual|手动|now/i.test(_arg)) { console.log(NAME+" 手动模式, 立即签到"); main(); return; }
   var KEY = "chen168_gate_yd";
   function pad(n){return (n<10?"0":"")+n;}
   function todayStr(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}

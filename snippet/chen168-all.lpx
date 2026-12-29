@@ -34,7 +34,7 @@
 #name = 中国移动签到-Zen远程版
 #author = TG@ZenMoFiShi
 #update = 2026-12-27
-# 远程引用版: 脚本走远程地址 https://qx.750319.xyz/QX/main/js/yd.js?v=20261229multi，无需放本地脚本目录
+# 远程引用版: 脚本走远程地址 https://qx.750319.xyz/QX/main/js/yd.js?v=20261229dual，无需放本地脚本目录
 # 原远程脚本 SHA256: 37b104a28636f025f766bab9c673a39c5270b67e887828ea4da7a52016fa4600
 # 与 v8.1 并行试: 两套同号，8:05 先后签到，第二个会回读显示已签，属正常
 # 多账号: 换号登录App后冷启动一次+进签到页一次即自动加号, 按手机号分开存, 随机时刻逐个签
@@ -81,21 +81,21 @@
 # 重写抓取(进App抓Cookie)不受影响, 照常立即执行
 # */10 8-10 * * * https://qx.750319.xyz/QX/main/js/52pojie.js, tag=吾爱破解签到, enabled=true
 # */10 8-10 * * * https://qx.750319.xyz/QX/main/js/kugou_vip.js, tag=酷狗领取VIP, enabled=true
-# */10 8-10 * * * https://qx.750319.xyz/QX/main/js/yd.js?v=20261229multi, tag=中国移动签到, enabled=true
+# */10 8-10 * * * https://qx.750319.xyz/QX/main/js/yd.js?v=20261229dual, tag=中国移动签到, enabled=true
 
 [Script]
 # [中国移动签到抓取]
-request if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdhub\/api\/mark\// then script("https://qx.750319.xyz/QX/main/js/yd.js?v=20261229multi") with tag="中国移动签到抓取", timeout=30, requires_body=false, enable=true
+request if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdhub\/api\/mark\// then script("https://qx.750319.xyz/QX/main/js/yd.js?v=20261229dual") with tag="中国移动签到抓取", timeout=30, requires_body=false, enable=true
 # [中国移动签到抓取]
-response if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdhub\/qwhdmark\// then script("https://qx.750319.xyz/QX/main/js/yd.js?v=20261229multi") with tag="中国移动签到抓取2", timeout=30, requires_body=false, enable=true
+response if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdhub\/qwhdmark\// then script("https://qx.750319.xyz/QX/main/js/yd.js?v=20261229dual") with tag="中国移动签到抓取2", timeout=30, requires_body=false, enable=true
 # [中国移动签到抓取]
-request if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin/ then script("https://qx.750319.xyz/QX/main/js/yd.js?v=20261229multi") with tag="中国移动签到抓取3", timeout=30, requires_body=true, enable=true
+request if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin/ then script("https://qx.750319.xyz/QX/main/js/yd.js?v=20261229dual") with tag="中国移动签到抓取3", timeout=30, requires_body=true, enable=true
 # [中国移动签到抓取]
-response if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin/ then script("https://qx.750319.xyz/QX/main/js/yd.js?v=20261229multi") with tag="中国移动签到抓取4", timeout=30, requires_body=true, enable=true
+response if ${url} ~= /^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin/ then script("https://qx.750319.xyz/QX/main/js/yd.js?v=20261229dual") with tag="中国移动签到抓取4", timeout=30, requires_body=true, enable=true
 # [中国移动签到抓取]
-request if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin/ then script("https://qx.750319.xyz/QX/main/js/yd.js?v=20261229multi") with tag="中国移动签到抓取5", timeout=30, requires_body=true, enable=true
+request if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin/ then script("https://qx.750319.xyz/QX/main/js/yd.js?v=20261229dual") with tag="中国移动签到抓取5", timeout=30, requires_body=true, enable=true
 # [中国移动签到抓取]
-response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin/ then script("https://qx.750319.xyz/QX/main/js/yd.js?v=20261229multi") with tag="中国移动签到抓取6", timeout=30, requires_body=true, enable=true
+response if ${url} ~= /^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin/ then script("https://qx.750319.xyz/QX/main/js/yd.js?v=20261229dual") with tag="中国移动签到抓取6", timeout=30, requires_body=true, enable=true
 # [黄豆短剧去广告（脚本版）]
 response if ${url} ~= /^https?:\/\/(cocoaview\.cc|yqvfcdnx\.cc|xqd6eax7z\.cc|qzvf929zt\.cc|hj4dt7g3\.cc|euf856ycnq\.cc|fcfmwa53zt\.cc|nq9p24s9\.cc|d3fb8wntg6\.cc|j5sfdmm4\.cc|c4d5heq9z4\.cc|oizllcyh\.cc|wutgpzuv\.cc|kkdrep8cb2\.cc|pmihlvee\.cc|hooqkujp\.cc|iwgsqufx\.cc|eyeonneb\.cc|hdmgdj\.com|sxqirtho\.top|qicuknlj\.top|ferncider\.cc|hvthtcpa\.top|onyxripple\.cc|vivifable\.top|kucvcxrv\.cc|larkgarden\.top|niniharbor\.top|larksummit\.icu|lzlukvca\.cc)\/api\/(system\/info|ad\/policy|system\/playEntryAds|up\/bannerList)/ then script("https://qx.750319.xyz/QX/main/js/huangdou.js?v=20261229") with tag="黄豆短剧去广告（脚本版）", timeout=30, requires_body=true, enable=true
 # [IPA快捷安装]
@@ -121,7 +121,8 @@ request if ${url} ~= /https:\/\/(gateway|gatewayretry|gateway3).kugou.com\/youth
 # ===== [随机时刻签到任务] 来源: snippet/random-gate-tasks.snippet =====
 cron "*/10 8-10 * * *" then script("https://qx.750319.xyz/QX/main/js/52pojie.js") with tag="吾爱破解签到", timeout=60, enable=true
 cron "*/10 8-10 * * *" then script("https://qx.750319.xyz/QX/main/js/kugou_vip.js?v=20261229b") with tag="酷狗领取VIP", timeout=60, enable=true
-cron "*/10 8-10 * * *" then script("https://qx.750319.xyz/QX/main/js/yd.js?v=20261229multi") with tag="中国移动签到", timeout=60, enable=true
+cron "*/10 8-10 * * *" then script("https://qx.750319.xyz/QX/main/js/yd.js?v=20261229dual") with tag="中国移动签到", timeout=60, enable=true
+cron "0 0 1 1 *" then script("https://qx.750319.xyz/QX/main/js/yd.js?v=20261229dual") with tag="中国移动签到(手动)", argument="manual", timeout=60, enable=true
 
 # ===== [吉日查询] 含莆田潮汐 v3，版本号破脚本缓存 =====
 
