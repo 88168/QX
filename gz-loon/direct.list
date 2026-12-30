@@ -326,3 +326,9 @@ IP-CIDR,39.135.55.105/32
 DOMAIN-SUFFIX,易付通.cn
 DOMAIN-SUFFIX,bing.com
 DOMAIN-SUFFIX,xbox.com
+# 2026-12-31 免费听歌接口直连（防网易云地区不支持）
+DOMAIN-SUFFIX,gdstudio.xyz
+DOMAIN-SUFFIX,gdstudio.org
+DOMAIN-SUFFIX,injahow.cn
+DOMAIN-SUFFIX,qijieya.cn
+DOMAIN-SUFFIX,i-meto.com
