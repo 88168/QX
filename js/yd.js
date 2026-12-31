@@ -946,11 +946,13 @@
   // 任务每10分钟触发一次: 当天首次触发随机定一个0~120分钟内的执行时刻并通知,
   // 未到时刻静默跳过, 到点(或过点补跑)执行一次, 当天其余触发跳过. 不长等待, 不怕被后台杀.
   if (typeof $request !== "undefined" || typeof $response !== "undefined") { main(); return; }
-  var _arg=""; try{ _arg=typeof $argument==="string"?$argument:JSON.stringify($argument||""); }catch(e){}
-  try{ if(typeof $environment!=="undefined"&&$environment){ _arg+=" "+JSON.stringify($environment.variables||"")+" "+String($environment.sourcePath||""); } }catch(e){}
-  try{ if(typeof $script!=="undefined"&&$script&&$script.name) _arg+=" "+$script.name; }catch(e){}
+  // 手动判定必须精确: 只认 #manual=1 / 参数恰为manual / 任务名含(手动)
+  // 旧版宽松匹配 manual 会被脚本地址版本号 v=...manual2 误触发, 定时每10分钟绕过随机门真签
+  var _arg=""; try{ _arg=typeof $argument==="string"?$argument.trim():""; }catch(e){}
+  var _src=""; try{ if(typeof $environment!=="undefined"&&$environment) _src=String($environment.sourcePath||""); }catch(e){}
+  var _sname=""; try{ if(typeof $script!=="undefined"&&$script&&$script.name) _sname=String($script.name); }catch(e){}
   var _hour=new Date().getHours();
-  var _manual=/manual|手动|now/i.test(_arg) || _hour<8 || _hour>=11;
+  var _manual=(_arg==="manual") || /#manual=1(?:&|$)/.test(_src) || _sname.indexOf("(手动)")>=0 || _hour<8 || _hour>=11;
   if (_manual) { console.log(NAME+" 手动模式, 立即签到"); try{ if(typeof $notify!=="undefined") $notify(NAME,"手动签到","开始签到, 请稍等结果通知"); }catch(e){} main(); return; }
   var KEY = "chen168_gate_yd";
   function pad(n){return (n<10?"0":"")+n;}
