@@ -864,9 +864,45 @@
         }
         var acc = data.userinfo && data.userinfo.accumulateTimes != null ? data.userinfo.accumulateTimes : "?";
         var lines = [];
+        // 已领取详情 (2027-01-01用户要求): 接口实际返回字段只有 domark 的 markPrize.name 与 taskAward 的 data.prizeName,
+        // markstatus 不返回今日已领取清单. 领取成功时把详情存本账号 claimedToday{date,items}, 已签重复点显示存档;
+        // 无存档且无可领机会时明说接口未返回, 不编造名称/数量. 若接口另带数量/单位/说明字段一并显示(只取实际存在的).
+        function prizeDetail(o) {
+            if (!o || typeof o !== "object") return "";
+            var name = o.prizeName || o.name || o.awardName || o.rewardName || o.giftName || o.title || "";
+            var num = o.prizeNum != null ? o.prizeNum : (o.num != null ? o.num : (o.count != null ? o.count : (o.amount != null ? o.amount : (o.quantity != null ? o.quantity : ""))));
+            var unit = o.unit || o.prizeUnit || "";
+            var desc = o.prizeDesc || o.desc || o.description || o.remark || "";
+            var out = String(name || "");
+            if (num !== "" && String(num) !== "1") out += (out ? " " : "") + "×" + num + unit;
+            else if (unit && out && out.indexOf(unit) < 0 && num !== "") out += unit;
+            if (desc && String(desc) !== out) out += (out ? "（" + desc + "）" : String(desc));
+            return out;
+        }
+        function claimedItems() {
+            var c = st.claimedToday;
+            return (c && c.date === today && Array.isArray(c.items)) ? c.items.slice() : [];
+        }
+        function rememberClaimed(detail) {
+            if (!detail) return;
+            var items = claimedItems();
+            if (items.indexOf(detail) < 0) items.push(detail);
+            st.claimedToday = { date: today, items: items };
+            cmccSave(st);
+        }
+        function claimedLine() {
+            var items = claimedItems();
+            return items.length ? "已领取：" + items.join("；") : "";
+        }
+        var chances0 = Array.isArray(data.taskAwardChance) ? data.taskAwardChance : [];
         if (signed) {
             lines.push(_shortLabel+" 今日已签到");
-            notifyResultNow(lines[0], "手动签到结果 · 累计 " + acc + " 天");
+            var _cl = claimedLine();
+            var _detail = "手动签到结果 · 累计 " + acc + " 天";
+            if (_cl) _detail += "\n" + _cl;
+            else if (!chances0.length) _detail += "\n已领取详情：接口未返回（无可领奖励/已领完）";
+            else _detail += "\n有可领奖励，领取后通知详情";
+            notifyResultNow(lines[0], _detail);
         } else {
             var mark = await cmccMarkApi(st, session, "mark31/domark", { date: today });
             var mcode = mark && mark.code;
@@ -882,35 +918,44 @@
             } else if (mark && mark.data && Array.isArray(mark.data.taskAwardChance)) {
                 data.taskAwardChance = mark.data.taskAwardChance;
             }
+            var prize = prizeDetail(mark.data && mark.data.markPrize);
+            if (prize) rememberClaimed(prize);
             if (mstatus === "HAVE_MARKED") {
                 lines.push(_shortLabel+" 今日已签到");
             } else {
-                var prize = mark.data && mark.data.markPrize && mark.data.markPrize.name ? mark.data.markPrize.name : "";
                 lines.push(_shortLabel+" 签到成功");
             }
-            notifyResultNow(lines[0], "手动签到结果 · 累计 " + acc + " 天" + ((typeof prize!=="undefined"&&prize) ? "，获得：" + prize : ""));
+            var _cl2 = claimedLine();
+            notifyResultNow(lines[0], "手动签到结果 · 累计 " + acc + " 天" + (_cl2 ? "\n" + _cl2 : ""));
         }
         var chances = Array.isArray(data.taskAwardChance) ? data.taskAwardChance : [];
-        if (!chances.length) lines.push("可领奖励：无");
+        var claimLines = [];
+        if (!chances.length) claimLines.push("可领奖励：无");
         for (var j = 0; j < chances.length; j++) {
             var t = chances[j] || {};
             if (!t.id) continue;
             var r = await cmccMarkApi(st, session, "mark31/taskAward/" + encodeURIComponent(String(t.id)), {});
-            var pn = r && r.data && r.data.prizeName ? r.data.prizeName : "";
-            if (r && r.code === "SUCCESS" && pn) lines.push("领奖：" + pn);
-            else lines.push("领奖 " + t.id + "：" + ((r && (r.msg || r.status || r.code)) || "失败"));
+            var pn = prizeDetail(r && r.data) || prizeDetail(t);
+            if (r && r.code === "SUCCESS" && pn) { claimLines.push("领奖：" + pn); rememberClaimed(pn); }
+            else if (r && r.code === "SUCCESS") claimLines.push("领奖成功（接口未返回奖励名称）");
+            else claimLines.push("领奖 " + t.id + "： " + ((r && (r.msg || r.status || r.code)) || "失败"));
             await cmccSleep(1200);
         }
+        var _claimed = claimedLine();
+        if (_claimed) claimLines.push(_claimed);
+        else if (!chances.length) claimLines.push("已领取详情：接口未返回（无可领/已领完）");
+        lines = lines.concat(claimLines);
         st.lastRun = new Date().toISOString();
         st.lastDate = today;
         st.lastResult = lines.join("；");
         cmccSave(st);
         cmccLog(lines.join(" | "));
         if (_resultNotified) {
-            var _extra = lines.slice(1).filter(function (x) { return x && x !== "可领奖励：无"; });
-            if (_extra.length) cmccNotify(_shortLabel+" 领奖结果", _extra.join("\n"));
-        } else if (lines.length === 1) cmccNotify(lines[0], "累计 " + acc + " 天");
-        else cmccNotify(lines[0], lines.slice(1).join("\n"));
+            // 手动: 有新领奖动作才再弹领奖结果(含已领取详情); 无可领时已领取详情已在结果通知正文, 不重复弹
+            if (chances.length) cmccNotify(_shortLabel+" 领奖结果", claimLines.join("\n"));
+        } else {
+            cmccNotify(lines[0], "累计 " + acc + " 天\n" + claimLines.join("\n"));
+        }
     }
 
     function cmccRewrite() {
