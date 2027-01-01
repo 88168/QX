@@ -854,17 +854,19 @@
         var signed = !!item && (String(item.status) === "1" || String(item.status) === "2" || item.signed === true || item.isSigned === true || item.isSign === true);
         var _manualRun = !!globalThis.__YD_MANUAL;
         var _resultNotified = false;
-        function notifyResultNow(line) {
-            // 手动每次必弹结果: 已签/成功判定后立即弹, 不等领奖循环(领奖或二次回读卡住会吞掉结果通知, 2027-01-01手动再签无已签提示)
+        var _shortLabel = ((CMCC_CTX.label||"").match(/账号\d+/)||[CMCC_CTX.label||"账号1"])[0];
+        function notifyResultNow(line, detail) {
+            // 手动每次必弹结果, 且已签/成功放副标题第一行最前面: 旧版cmccNotify在副标题前拼手机号、账号标签又带手机号,
+            // "今日已签到"被挤到iOS通知截断外, 正文只剩"手动签到结果"(2027-01-01截图). 直弹短文案, 累计天数放正文.
             if (!_manualRun || _resultNotified) return;
             _resultNotified = true;
-            cmccNotify(line, "手动签到结果");
+            try { $notify("中国移动签到", line, detail || "手动签到结果"); } catch (e) { cmccNotify(line, detail || "手动签到结果"); }
         }
         var acc = data.userinfo && data.userinfo.accumulateTimes != null ? data.userinfo.accumulateTimes : "?";
         var lines = [];
         if (signed) {
-            lines.push((CMCC_CTX.label||"")+"今日已签到（累计 " + acc + " 天）");
-            notifyResultNow(lines[0]);
+            lines.push(_shortLabel+" 今日已签到");
+            notifyResultNow(lines[0], "手动签到结果 · 累计 " + acc + " 天");
         } else {
             var mark = await cmccMarkApi(st, session, "mark31/domark", { date: today });
             var mcode = mark && mark.code;
@@ -881,12 +883,12 @@
                 data.taskAwardChance = mark.data.taskAwardChance;
             }
             if (mstatus === "HAVE_MARKED") {
-                lines.push((CMCC_CTX.label||"")+"今日已签到（累计 " + acc + " 天）");
+                lines.push(_shortLabel+" 今日已签到");
             } else {
                 var prize = mark.data && mark.data.markPrize && mark.data.markPrize.name ? mark.data.markPrize.name : "";
-                lines.push((CMCC_CTX.label||"")+"签到成功（累计 " + acc + " 天）" + (prize ? "，获得：" + prize : ""));
+                lines.push(_shortLabel+" 签到成功");
             }
-            notifyResultNow(lines[0]);
+            notifyResultNow(lines[0], "手动签到结果 · 累计 " + acc + " 天" + ((typeof prize!=="undefined"&&prize) ? "，获得：" + prize : ""));
         }
         var chances = Array.isArray(data.taskAwardChance) ? data.taskAwardChance : [];
         if (!chances.length) lines.push("可领奖励：无");
@@ -906,8 +908,8 @@
         cmccLog(lines.join(" | "));
         if (_resultNotified) {
             var _extra = lines.slice(1).filter(function (x) { return x && x !== "可领奖励：无"; });
-            if (_extra.length) cmccNotify((CMCC_CTX.label||"")+"领奖结果", _extra.join("\n"));
-        } else if (lines.length === 1) cmccNotify(lines[0], "");
+            if (_extra.length) cmccNotify(_shortLabel+" 领奖结果", _extra.join("\n"));
+        } else if (lines.length === 1) cmccNotify(lines[0], "累计 " + acc + " 天");
         else cmccNotify(lines[0], lines.slice(1).join("\n"));
     }
 
