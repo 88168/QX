@@ -851,11 +851,20 @@
         for (var i = 0; i < list.length; i++) {
             if (String(list[i].date) === today) { item = list[i]; break; }
         }
-        var signed = !!item && (String(item.status) === "1" || String(item.status) === "2");
+        var signed = !!item && (String(item.status) === "1" || String(item.status) === "2" || item.signed === true || item.isSigned === true || item.isSign === true);
+        var _manualRun = !!globalThis.__YD_MANUAL;
+        var _resultNotified = false;
+        function notifyResultNow(line) {
+            // 手动每次必弹结果: 已签/成功判定后立即弹, 不等领奖循环(领奖或二次回读卡住会吞掉结果通知, 2027-01-01手动再签无已签提示)
+            if (!_manualRun || _resultNotified) return;
+            _resultNotified = true;
+            cmccNotify(line, "手动签到结果");
+        }
         var acc = data.userinfo && data.userinfo.accumulateTimes != null ? data.userinfo.accumulateTimes : "?";
         var lines = [];
         if (signed) {
             lines.push((CMCC_CTX.label||"")+"今日已签到（累计 " + acc + " 天）");
+            notifyResultNow(lines[0]);
         } else {
             var mark = await cmccMarkApi(st, session, "mark31/domark", { date: today });
             var mcode = mark && mark.code;
@@ -877,6 +886,7 @@
                 var prize = mark.data && mark.data.markPrize && mark.data.markPrize.name ? mark.data.markPrize.name : "";
                 lines.push((CMCC_CTX.label||"")+"签到成功（累计 " + acc + " 天）" + (prize ? "，获得：" + prize : ""));
             }
+            notifyResultNow(lines[0]);
         }
         var chances = Array.isArray(data.taskAwardChance) ? data.taskAwardChance : [];
         if (!chances.length) lines.push("可领奖励：无");
@@ -894,7 +904,10 @@
         st.lastResult = lines.join("；");
         cmccSave(st);
         cmccLog(lines.join(" | "));
-        if (lines.length === 1) cmccNotify(lines[0], "");
+        if (_resultNotified) {
+            var _extra = lines.slice(1).filter(function (x) { return x && x !== "可领奖励：无"; });
+            if (_extra.length) cmccNotify((CMCC_CTX.label||"")+"领奖结果", _extra.join("\n"));
+        } else if (lines.length === 1) cmccNotify(lines[0], "");
         else cmccNotify(lines[0], lines.slice(1).join("\n"));
     }
 
@@ -935,7 +948,7 @@
             } else {
                 cmccNotify("签到失败", msg.slice(0, 160));
             }
-        }).then(function () { $done(); }, function () { $done(); });
+        }).then(function () { globalThis.__YD_DONE=true; try{ clearTimeout(globalThis.__YD_WATCH); }catch(e){} $done(); }, function () { globalThis.__YD_DONE=true; try{ clearTimeout(globalThis.__YD_WATCH); }catch(e){} $done(); });
     } else {
         try { cmccRewrite(); } catch (e) { cmccLog("CK 捕获失败：" + cmccError(e)); }
         $done({});
@@ -954,7 +967,7 @@
   var _sname=""; try{ if(typeof $script!=="undefined"&&$script&&$script.name) _sname=String($script.name); }catch(e){}
   var _hour=new Date().getHours();
   var _manual=(_arg==="manual"||_arg.indexOf("manual=1")>=0) || String(_vars.manual||"")==="1" || /#manual=1(?:&|$)/.test(_src) || _sname.indexOf("手动")>=0 || _hour<8 || _hour>=11;
-  if (_manual) { console.log(NAME+" 手动模式, 立即签到"); try{ if(typeof $notify!=="undefined") $notify(NAME,"手动签到","开始签到, 请稍等结果通知"); }catch(e){} main(); return; }
+  if (_manual) { console.log(NAME+" 手动模式, 立即签到"); globalThis.__YD_MANUAL=true; globalThis.__YD_DONE=false; try{ if(typeof $notify!=="undefined") $notify(NAME,"手动签到","开始签到, 请稍等结果通知"); }catch(e){} try{ globalThis.__YD_WATCH=setTimeout(function(){ if(!globalThis.__YD_DONE){ try{ $notify(NAME,"手动签到","签到查询超时未返回, 请再点一次手动签到"); }catch(e){} } },45000); }catch(e){} main(); return; }
   var KEY = "chen168_gate_yd";
   function pad(n){return (n<10?"0":"")+n;}
   function todayStr(d){return d.getFullYear()+"-"+pad(d.getMonth()+1)+"-"+pad(d.getDate());}
