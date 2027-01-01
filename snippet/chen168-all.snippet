@@ -31,17 +31,17 @@ https:\/\/www.youtube.com\/api\/timedtext\?.+&lang=(?!zh)((?!&tlang=zh\-Hans).)*
 #name = 中国移动签到-Zen远程版
 #author = TG@ZenMoFiShi
 #update = 2026-12-27
-# 远程引用版: 脚本走远程地址 https://qx.750319.xyz/QX/main/js/yd.js?v=20270101gate5，无需放本地脚本目录
+# 远程引用版: 脚本走远程地址 https://qx.750319.xyz/QX/main/js/yd.js，无需放本地脚本目录
 # 原远程脚本 SHA256: 37b104a28636f025f766bab9c673a39c5270b67e887828ea4da7a52016fa4600
 # 与 v8.1 并行试: 两套同号，8:05 先后签到，第二个会回读显示已签，属正常
 # 多账号: 换号登录App后冷启动一次+进签到页一次即自动加号, 按手机号分开存, 随机时刻逐个签
 # 抓取: 进中国移动 App 签到页一次；autoLogin 模板需冷启动 App 一次抓取
-^https:\/\/wx\.10086\.cn\/qwhdhub\/api\/mark\/ url script-request-header https://qx.750319.xyz/QX/main/js/yd.js?v=20270101gate5
-^https:\/\/wx\.10086\.cn\/qwhdhub\/qwhdmark\/ url script-response-header https://qx.750319.xyz/QX/main/js/yd.js?v=20270101gate5
-^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin url script-request-body https://qx.750319.xyz/QX/main/js/yd.js?v=20270101gate5
-^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin url script-response-body https://qx.750319.xyz/QX/main/js/yd.js?v=20270101gate5
-^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin url script-request-body https://qx.750319.xyz/QX/main/js/yd.js?v=20270101gate5
-^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin url script-response-body https://qx.750319.xyz/QX/main/js/yd.js?v=20270101gate5
+^https:\/\/wx\.10086\.cn\/qwhdhub\/api\/mark\/ url script-request-header https://qx.750319.xyz/QX/main/js/yd.js
+^https:\/\/wx\.10086\.cn\/qwhdhub\/qwhdmark\/ url script-response-header https://qx.750319.xyz/QX/main/js/yd.js
+^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin url script-request-body https://qx.750319.xyz/QX/main/js/yd.js
+^https:\/\/wx\.10086\.cn\/qwhdsso\/appTokenLogin url script-response-body https://qx.750319.xyz/QX/main/js/yd.js
+^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin url script-request-body https://qx.750319.xyz/QX/main/js/yd.js
+^https:\/\/client\.app\.coc\.10086\.cn\/biz-orange\/LN\/.+autoLogin url script-response-body https://qx.750319.xyz/QX/main/js/yd.js
 
 
 # ===== [番茄小说去广告] 来源: snippet/fanqie-adblock.snippet =====
@@ -114,8 +114,8 @@ https://(gateway|gatewayretry|gateway3).kugou.com/youth/v1/activity/get_month_vi
 # 重写抓取(进App抓Cookie)不受影响, 照常立即执行
 # */10 8-10 * * * https://qx.750319.xyz/QX/main/js/52pojie.js, tag=吾爱破解签到, enabled=true
 # */10 8-10 * * * https://qx.750319.xyz/QX/main/js/kugou_vip.js, tag=酷狗领取VIP, enabled=true
-# */10 8-10 * * * https://qx.750319.xyz/QX/main/js/yd.js?v=20270101gate5, tag=中国移动签到, enabled=true
-# 0 0 1 1 * https://qx.750319.xyz/QX/main/js/yd.js?v=20270101gate5#manual=1, tag=中国移动签到(手动), enabled=true
+# */10 8-10 * * * https://qx.750319.xyz/QX/main/js/yd.js, tag=中国移动签到, enabled=true
+# 0 0 1 1 * https://qx.750319.xyz/QX/main/js/yd.js, tag=中国移动签到(手动), enabled=true
 
 # ===== [吉日查询] 含莆田潮汐 v3，定时行放conf的[task_local]，版本号破脚本缓存 =====
 

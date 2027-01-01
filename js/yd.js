@@ -2,7 +2,7 @@
  * 中国移动签到 - 多账号双模式版 (chen168, 2026-12-29)
  * 多账号: 抓取按手机号分开存(cmcc_sign_qx_v2), 换号登录App进签到页/冷启动即自动加号; 随机时刻到点逐个签+逐个回读通知
  * 旧单账号数据自动迁移为第一个账号, 不用重抓
- * 双模式: 定时每10分钟随机延迟; 手动立即签(QX用#manual=1, Loon用script第二参数"manual", 窗口外点定时任务也立即签)
+ * 双模式: 定时每10分钟随机延迟; 手动立即签(QX靠任务名含手动, Loon用script第二参数"manual", 窗口外点定时任务也立即签)
  * 重写抓取模式($request/$response存在): 不设门, 直接执行原脚本
  * 原版保留为 yd-original.js
  * 用法: [task_local] 每10分钟 8-10点 yd.js, tag=中国移动签到, enabled=true  (8点起两小时内随机, 改小时段改窗口)
@@ -1006,7 +1006,7 @@
   // 任务每10分钟触发一次: 当天首次触发随机定一个0~120分钟内的执行时刻并通知,
   // 未到时刻静默跳过, 到点(或过点补跑)执行一次, 当天其余触发跳过. 不长等待, 不怕被后台杀.
   if (typeof $request !== "undefined" || typeof $response !== "undefined") { main(); return; }
-  // 手动判定必须精确: 只认 #manual=1 / 参数恰为manual / 任务名含手动
+  // 手动判定必须精确: 只认 参数恰为manual / variables.manual=1 / 任务名含手动
   // QX的#参数不在sourcePath里, 在$environment.variables (2027-01-01手动没动静真因: 只查sourcePath漏了variables, 9点窗口内被随机门静默吞掉)
   // 旧版宽松匹配 manual 会被脚本地址版本号误触发, 定时每10分钟绕过随机门真签, 不要恢复宽松匹配
   var _arg=""; try{ _arg=typeof $argument==="string"?$argument.trim():(typeof $argument!=="undefined"&&$argument?JSON.stringify($argument):""); }catch(e){}
